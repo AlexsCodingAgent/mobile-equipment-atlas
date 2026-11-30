@@ -268,6 +268,8 @@ domains:
         test.'
       nas5gs.pdu-session-establishment: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order
         and the order is asserted; the NAS octets are not encoded.
+      nas5gs.registration-reject: 'Encoded: REGISTRATION REJECT with a 5GMM cause. All thirty-two causes of 9.11.3.2 are named,
+        and te net --slices 9 sends 7E 00 44 3E (cause 62).'
     absent:
     - nas5gs.snpn-selection
     - nas5gs.cag-selection
@@ -275,7 +277,6 @@ domains:
     - nas5gs.unified-access-control
     - nas5gs.reselection-after-reject
     - nas5gs.registration-update
-    - nas5gs.registration-reject
     - nas5gs.reject-identity
     - nas5gs.deregistration-ue
     - nas5gs.deregistration-network
