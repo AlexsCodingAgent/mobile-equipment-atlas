@@ -327,7 +327,6 @@ domains:
     - nas5gs.integrity-failure
     - nas5gs.initial-nas-message
     - nas5gs.nssai-inclusion-mode
-    - nas5gs.pdu-session-user-plane
     - nas5gs.ue-policy-delivery
     - nas5gs.vps-ursp
     - nas5gs.nas-context-storage
@@ -353,6 +352,11 @@ domains:
         session-AMBR, the QoS rules, the requested QoS rules and the QoS flow descriptions are all named in the tables and
         none is encoded, so a modification from this terminal is four octets that request nothing, and the network''s command
         can only carry a cause. The session survives the exchange, which is the one behaviour a test can assert.'
+      nas5gs.pdu-session-user-plane: 'Two of the entry''s three claims are on the wire. The session management message is
+        now sent inside a NAS transport with container type N1 SM (7E 00 67 01 00 07 <seven octets of SM message> 12 05),
+        which is what the entry''s ''embedded in NAS transport messages'' describes, and the session''s type and address are
+        the PDU address element''s own octets (29 05 01 0A 2D 00 02) rather than a string. The third claim is untouched: no
+        user data is passed, before or after a service request, because nothing in this repository carries a data path.'
   nas-eps-legacy:
     simulated:
       naslegacy.apn-selection: +CGDCONT stores the context the host asks for, which is the AT face of APN selection and not
