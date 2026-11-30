@@ -180,7 +180,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nas5gs.security-mode-command` NAS security mode command and complete. Encoded: algorithms, ngKSI and the replayed capabilities as LV of four. The bitmap positions inside those four octets are carried, not derived from a terminal profile.
 - `nas5gs.requested-nssai` Requested NSSAI in the registration request. Encoded: Nssai and S_Nssai in src/nas5g.rs build the element (IEI 2F, one to eight slices, each a length and a value) and the registration request carries it. te net --wire shows 2F 02 01 01.
 - `nas5gs.allowed-nssai` Allowed NSSAI and the rejected slices. Encoded: the allowed NSSAI under identifier 15 in the registration accept, decoded back by a test.
-- `nas5gs.pdu-session-establishment` PDU session establishment. Encoded both ways: request 2E 05 01 C1 01 01 11, accept 2E 05 01 C2 11 with a default QoS rule (identifier, length, operation with DQR and filter count, precedence, flow identifier), Session-AMBR and the PDU address. Packet filter contents are carried, not interpreted.
+- `nas5gs.pdu-session-establishment` PDU session establishment. Encoded both ways: request 2E 05 01 C1 01 01 11; accept 2E 05 01 C2 11 with a default QoS rule, Session-AMBR and the PDU address. Packet filter components are encoded from the clause's identifiers (01 match-all, 10/11 IPv4, 30 protocol, 40/41 local port and range, 50/51 remote, 60 SPI, 70 TOS, 80 flow label, 87 Ethertype) with the clause's exclusivity rules enforced at encode time.
 
 **Absent**
 

@@ -266,9 +266,10 @@ domains:
         each a length and a value) and the registration request carries it. te net --wire shows 2F 02 01 01.'
       nas5gs.allowed-nssai: 'Encoded: the allowed NSSAI under identifier 15 in the registration accept, decoded back by a
         test.'
-      nas5gs.pdu-session-establishment: 'Encoded both ways: request 2E 05 01 C1 01 01 11, accept 2E 05 01 C2 11 with a default
-        QoS rule (identifier, length, operation with DQR and filter count, precedence, flow identifier), Session-AMBR and
-        the PDU address. Packet filter contents are carried, not interpreted.'
+      nas5gs.pdu-session-establishment: 'Encoded both ways: request 2E 05 01 C1 01 01 11; accept 2E 05 01 C2 11 with a default
+        QoS rule, Session-AMBR and the PDU address. Packet filter components are encoded from the clause''s identifiers (01
+        match-all, 10/11 IPv4, 30 protocol, 40/41 local port and range, 50/51 remote, 60 SPI, 70 TOS, 80 flow label, 87 Ethertype)
+        with the clause''s exclusivity rules enforced at encode time.'
       nas5gs.registration-reject: 'Encoded: REGISTRATION REJECT with a 5GMM cause. All thirty-two causes of 9.11.3.2 are named,
         and te net --slices 9 sends 7E 00 44 3E (cause 62).'
     absent:
