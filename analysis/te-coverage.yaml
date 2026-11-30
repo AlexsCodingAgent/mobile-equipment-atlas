@@ -281,6 +281,10 @@ domains:
       nas5gs.identity-request: 'Encoded both ways: request 7E 00 5B 01 with the identity type in the low half octet (001 SUCI,
         010 5G-S-TMSI, 011 IMEI, 100 IMEISV, 101 MAC), response 7E 00 5C 00 0D <suci> as an LV-E mobile identity. te net --identity
         drives it, and a test ties the answer to the SUCI the registration already sent.'
+      nas5gs.service-request: 'Encoded: 7E 00 4C <key set|service type> 00 07 <5G-S-TMSI>, thirteen octets, driven by te net
+        --service. The identity is decoded out of the registration accept rather than copied, and a test ties it to the granted
+        GUTI. Service types are the grid''s zero-based values (0 signalling, 1 data). The network''s response side (service
+        accept, service reject) is not encoded.'
     absent:
     - nas5gs.snpn-selection
     - nas5gs.cag-selection
@@ -291,7 +295,6 @@ domains:
     - nas5gs.reject-identity
     - nas5gs.deregistration-ue
     - nas5gs.deregistration-network
-    - nas5gs.service-request
     - nas5gs.paging-response
     - nas5gs.cm-idle
     - nas5gs.suci
