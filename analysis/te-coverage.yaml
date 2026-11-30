@@ -259,8 +259,8 @@ domains:
         and the order is asserted; the NAS octets are not encoded.
       nas5gs.security-mode-command: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order
         and the order is asserted; the NAS octets are not encoded.
-      nas5gs.requested-nssai: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the
-        order is asserted; the NAS octets are not encoded.
+      nas5gs.requested-nssai: 'Encoded: Nssai and S_Nssai in src/nas5g.rs build the element (IEI 2F, one to eight slices,
+        each a length and a value) and the registration request carries it. te net --wire shows 2F 02 01 01.'
       nas5gs.allowed-nssai: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the
         order is asserted; the NAS octets are not encoded.
       nas5gs.pdu-session-establishment: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order

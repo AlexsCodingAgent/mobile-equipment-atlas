@@ -177,7 +177,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nas5gs.authentication-request` Authentication request and the 5G AKA challenge. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
 - `nas5gs.authentication-response` Authentication response and the response value. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
 - `nas5gs.security-mode-command` NAS security mode command and complete. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
-- `nas5gs.requested-nssai` Requested NSSAI in the registration request. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
+- `nas5gs.requested-nssai` Requested NSSAI in the registration request. Encoded: Nssai and S_Nssai in src/nas5g.rs build the element (IEI 2F, one to eight slices, each a length and a value) and the registration request carries it. te net --wire shows 2F 02 01 01.
 - `nas5gs.allowed-nssai` Allowed NSSAI and the rejected slices. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
 - `nas5gs.pdu-session-establishment` PDU session establishment. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
 
