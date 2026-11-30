@@ -76,8 +76,10 @@ gets one verdict, performed, simulated, partial, decoded or absent, and the page
 count. `scripts/build_te_coverage.py` refuses to run if a single entry has no verdict, so the number can never
 drift ahead of the table.
 
-The short version, at te `76a656a`: **129 of 359 entries do or simulate (36 percent)**, 22 partial, 10 decoded
-and 198 absent. The absent half is almost entirely the radio and the network: no RRC, no NAS to a network, no
+The short version, at te `c596b61`: **141 of 359 entries do or simulate (39 percent)**, 22 partial, 10 decoded
+and 186 absent. Twelve of those moved when `tuddenham_TE` gained a network model: the registration procedure,
+its authentication, the cell criterion, the handover and the slice negotiation now run, in order, over a
+configured cell. The absent half is almost entirely the radio and the network: no RRC, no NAS to a network, no
 IMS, no positioning. The card side is where that repository is strongest, which is the shape of the thing: a
 terminal reads a card, it does not carry a call.
 

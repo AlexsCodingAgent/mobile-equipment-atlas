@@ -27,105 +27,113 @@ source:
 domains:
   card-interface:
     performed:
-      - card.character-frame
-      - card.protocol-t0
-      - card.atr
-      - card.terminal-capability
-      - card.status
-      - card.select
-      - card.read-binary
-      - card.read-record
-      - card.get-response
-      - card.verify
+    - card.character-frame
+    - card.protocol-t0
+    - card.atr
+    - card.terminal-capability
+    - card.status
+    - card.select
+    - card.read-binary
+    - card.read-record
+    - card.get-response
+    - card.verify
     partial:
-      card.protocol-t1: T=1 block framing is implemented in src/t1.rs, but the PC/SC path measures dwActiveProtocol = 1 (T=0) and the reader refuses a T=1 request with SCARD_E_PROTO_MISMATCH.
-      card.manage-channel: channels open and the channel number comes back, and every read on the channel answers 6F00, which is the card's limit rather than the crate's.
+      card.protocol-t1: T=1 block framing is implemented in src/t1.rs, but the PC/SC path measures dwActiveProtocol = 1 (T=0)
+        and the reader refuses a T=1 request with SCARD_E_PROTO_MISMATCH.
+      card.manage-channel: channels open and the channel number comes back, and every read on the channel answers 6F00, which
+        is the card's limit rather than the crate's.
   cat-toolkit:
     performed:
-      - cat.terminal-profile
-      - cat.polling
-      - cat.display-text
-      - cat.get-inkey
-      - cat.get-input
-      - cat.more-time
-      - cat.play-tone
-      - cat.set-up-menu
-      - cat.select-item
-      - cat.refresh
-      - cat.provide-local-information
-      - cat.set-up-event-list
-      - cat.perform-card-apdu
-      - cat.power-off-card
-      - cat.run-at-command
-      - cat.timer-management
-      - cat.open-channel
-      - cat.close-channel
-      - cat.receive-data
-      - cat.send-data
-      - cat.get-channel-status
-      - cat.service-search
-      - cat.mt-call-event
-      - cat.call-connected-event
-      - cat.location-status-event
-      - cat.data-available-event
-      - cat.channel-status-event
-      - cat.timer-expiration-event
-      - cat.user-activity-event
+    - cat.terminal-profile
+    - cat.polling
+    - cat.display-text
+    - cat.get-inkey
+    - cat.get-input
+    - cat.more-time
+    - cat.play-tone
+    - cat.set-up-menu
+    - cat.select-item
+    - cat.refresh
+    - cat.provide-local-information
+    - cat.set-up-event-list
+    - cat.perform-card-apdu
+    - cat.power-off-card
+    - cat.run-at-command
+    - cat.timer-management
+    - cat.open-channel
+    - cat.close-channel
+    - cat.receive-data
+    - cat.send-data
+    - cat.get-channel-status
+    - cat.service-search
+    - cat.mt-call-event
+    - cat.call-connected-event
+    - cat.location-status-event
+    - cat.data-available-event
+    - cat.channel-status-event
+    - cat.timer-expiration-event
+    - cat.user-activity-event
     partial:
-      cat.send-short-message: the TPDU builder (src/sms_delivery.rs) and +CMGS exist, so a message can be sent; the proactive command itself is answered without sending one, which is what INTERPRETED_NOT_PERFORMED records.
-      cat.access-technology-event: the technology is reported from the session, but there is no radio to change it, so the event can only fire when the bench is told to.
-      cat.get-reader-status: the engine has the handler and a reader-status event, and the CLI wires no second reader to report on.
+      cat.send-short-message: the TPDU builder (src/sms_delivery.rs) and +CMGS exist, so a message can be sent; the proactive
+        command itself is answered without sending one, which is what INTERPRETED_NOT_PERFORMED records.
+      cat.access-technology-event: the technology is reported from the session, but there is no radio to change it, so the
+        event can only fire when the bench is told to.
+      cat.get-reader-status: the engine has the handler and a reader-status event, and the CLI wires no second reader to report
+        on.
     absent:
-      - cat.set-up-call
-      - cat.idle-mode-text
-      - cat.send-dtmf
-      - cat.language-notification
-      - cat.launch-browser
-      - cat.browser-termination-event
+    - cat.set-up-call
+    - cat.idle-mode-text
+    - cat.send-dtmf
+    - cat.language-notification
+    - cat.launch-browser
+    - cat.browser-termination-event
   usim-euicc:
     performed:
-      - usim.iccid
-      - usim.imsi
-      - usim.ad-mnc-length
-      - usim.ust
-      - usim.est
-      - usim.spn
-      - usim.plmnwact
-      - usim.oplmnwact
-      - usim.hplmnwact
-      - usim.fplmn
-      - usim.ehplmn
-      - usim.pnn
-      - usim.opl
-      - usim.spdi
-      - usim.loci
-      - usim.psloci
-      - usim.epsloci
-      - usim.initialisation
-      - usim.authenticate
-      - usim.authenticate-5g-keys
-      - usim.pin-state
-      - usim.pin-unblock
-      - isim.impi
-      - isim.impu
-      - euicc.isd-r
-      - euicc.isd-r-selection
-      - euicc.es10-channel
-      - euicc.device-capabilities
-      - euicc.profiles-list
-      - euicc.enable-profile
-      - euicc.disable-profile
-      - euicc.notifications
-      - euicc.profile-policy-rules
-      - euicc.ipad-ipa-split
-      - euicc.ipa-capabilities
-      - euicc.eim-config
-      - euicc.eim-package
+    - usim.iccid
+    - usim.imsi
+    - usim.ad-mnc-length
+    - usim.ust
+    - usim.est
+    - usim.spn
+    - usim.plmnwact
+    - usim.oplmnwact
+    - usim.hplmnwact
+    - usim.fplmn
+    - usim.ehplmn
+    - usim.pnn
+    - usim.opl
+    - usim.spdi
+    - usim.loci
+    - usim.psloci
+    - usim.epsloci
+    - usim.initialisation
+    - usim.authenticate
+    - usim.authenticate-5g-keys
+    - usim.pin-state
+    - usim.pin-unblock
+    - isim.impi
+    - isim.impu
+    - euicc.isd-r
+    - euicc.isd-r-selection
+    - euicc.es10-channel
+    - euicc.device-capabilities
+    - euicc.profiles-list
+    - euicc.enable-profile
+    - euicc.disable-profile
+    - euicc.notifications
+    - euicc.profile-policy-rules
+    - euicc.ipad-ipa-split
+    - euicc.ipa-capabilities
+    - euicc.eim-config
+    - euicc.eim-package
     partial:
-      euicc.notification-delivery: the notifications are listed from the card (ListNotification); delivering them to the eIM over ESipa is not implemented, and the eIM queue has always been empty on the bench.
+      euicc.notification-delivery: the notifications are listed from the card (ListNotification); delivering them to the eIM
+        over ESipa is not implemented, and the eIM queue has always been empty on the bench.
     decoded:
-      usim.get-identity: the command and the SUCI calculation are described in the corpus, and the card's GET IDENTITY is exercised; the concealed identifier itself is not rebuilt by the terminal.
-      usim.5gs3gpploci: the file is selected and read in the boot sweep; a 6A82 is reported as absent rather than the contents being interpreted.
+      usim.get-identity: the command and the SUCI calculation are described in the corpus, and the card's GET IDENTITY is
+        exercised; the concealed identifier itself is not rebuilt by the terminal.
+      usim.5gs3gpploci: the file is selected and read in the boot sweep; a 6A82 is reported as absent rather than the contents
+        being interpreted.
       usim.5gs3gppnsc: read in the sweep and reported, not decoded into a security context.
       usim.5gauthkeys: read in the sweep and reported, not decoded into a key set.
       usim.uac-aic: read in the sweep and reported, not applied to access control.
@@ -136,81 +144,85 @@ domains:
       usim.ursp: the file identifier and read path exist; the policy rules are not decoded into routes.
   services:
     performed:
-      - sms.submit
-      - sms.deliver
-      - sms.status-report
-      - sms.concatenation
-      - sms.data-coding
-      - sms.septet-packing
-      - sms.storage-ef-sms
-      - sms.parameters-ef-smsp
-      - sms.memory-full
-      - sms.at-send
-      - sms.at-routing
-      - cbs.message-structure
-      - cbs.search-list
-      - cbs.data-download
-      - ussd.mo-operation
-      - ussd.at-cusd
-      - ussd.card-download
-      - emergency.ecc-file
-      - emergency.ecc-bypass
+    - sms.submit
+    - sms.deliver
+    - sms.status-report
+    - sms.concatenation
+    - sms.data-coding
+    - sms.septet-packing
+    - sms.storage-ef-sms
+    - sms.parameters-ef-smsp
+    - sms.memory-full
+    - sms.at-send
+    - sms.at-routing
+    - cbs.message-structure
+    - cbs.search-list
+    - cbs.data-download
+    - ussd.mo-operation
+    - ussd.at-cusd
+    - ussd.card-download
+    - emergency.ecc-file
+    - emergency.ecc-bypass
     partial:
-      sms.port-addressing-mms: the UDH is parsed for concatenation only; application port addressing is not decoded, so a multimedia notification arrives as text.
+      sms.port-addressing-mms: the UDH is parsed for concatenation only; application port addressing is not decoded, so a
+        multimedia notification arrives as text.
       cbs.duplicate-detection: messages are delivered as they arrive; no serial-number window is kept across pages.
-      pws.message-identifiers: warning identifiers are carried through +CBM and the download envelope without being classified as earthquake, tsunami or commercial alert.
-      sms.rp-cp-layers: the RP layer is built where the card asks for an acknowledgement (SMS-PP), and the CP layer to the network belongs to the modem, which has no packet service.
-      pws.etws-primary: the cell broadcast envelope carries the message and its identifiers; a warning that needs a radio to arrive has nothing to arrive on.
+      pws.message-identifiers: warning identifiers are carried through +CBM and the download envelope without being classified
+        as earthquake, tsunami or commercial alert.
+      sms.rp-cp-layers: the RP layer is built where the card asks for an acknowledgement (SMS-PP), and the CP layer to the
+        network belongs to the modem, which has no packet service.
+      pws.etws-primary: the cell broadcast envelope carries the message and its identifiers; a warning that needs a radio
+        to arrive has nothing to arrive on.
       pws.etws-secondary: segment reassembly is not modelled; the envelope path is.
       pws.cmas: identifiers and the download envelope exist, the warning channel does not.
       pws.ngran: no NR broadcast in the crate.
     absent:
-      - sms.over-nas
-      - sms.over-ims
-      - ss.facility-messages
-      - ss.activate-interrogate
-      - ss.notify
-      - ims.apn-pcscf
-      - ims.voice-over-ps
-      - ims.eps-fallback
-      - voice.cs-setup
-      - voice.conversational-qos
-      - emergency.network-list
-      - emergency.cs-setup
-      - emergency.ims-failure
-      - lcs.mo-lr
-      - lcs.geran-methods
-      - lcs.rrlp
-      - lcs.pos-sib
+    - sms.over-nas
+    - sms.over-ims
+    - ss.facility-messages
+    - ss.activate-interrogate
+    - ss.notify
+    - ims.apn-pcscf
+    - ims.voice-over-ps
+    - ims.eps-fallback
+    - voice.cs-setup
+    - voice.conversational-qos
+    - emergency.network-list
+    - emergency.cs-setup
+    - emergency.ims-failure
+    - lcs.mo-lr
+    - lcs.geran-methods
+    - lcs.rrlp
+    - lcs.pos-sib
   management-testing:
     performed:
-      - at.command-line
-      - at.result-codes
-      - at.v250-basics
-      - at.error-reporting
-      - at.command-discovery
-      - at.identity
-      - at.functionality
-      - at.registration
-      - at.registration-5gs
-      - at.signal-quality
-      - at.operator-selection
-      - at.pin-state
-      - at.sim-apdu
-      - at.pdp-define
-      - at.pdp-activate
-      - at.pdp-dynamic
-      - at.sms-text-mode
-      - at.sms-pdu-mode
-      - at.sms-indication
-      - at.usat-control
-      - dm.secured-packet
-      - dm.ota-bearer
-      - dm.remote-file-management
-      - dm.remote-app-management
-      - dm.refresh
-      - dm.terminal-profile
-      - dm.eim-configuration
+    - at.command-line
+    - at.result-codes
+    - at.v250-basics
+    - at.error-reporting
+    - at.command-discovery
+    - at.identity
+    - at.functionality
+    - at.registration
+    - at.registration-5gs
+    - at.signal-quality
+    - at.operator-selection
+    - at.pin-state
+    - at.sim-apdu
+    - at.pdp-define
+    - at.pdp-activate
+    - at.pdp-dynamic
+    - at.sms-text-mode
+    - at.sms-pdu-mode
+    - at.sms-indication
+    - at.usat-control
+    - dm.secured-packet
+    - dm.ota-bearer
+    - dm.remote-file-management
+    - dm.remote-app-management
+    - dm.refresh
+    - dm.terminal-profile
+    - dm.eim-configuration
     partial:
       at.mux-startup: +CMUX is catalogued and refused with a CME error; the crate has no multiplexer to put under it.
       at.mux-frames: no multiplexer, so no framing to test; the command is refused rather than faked.
@@ -218,199 +230,217 @@ domains:
       at.supplementary-services: call hold and a few facility commands are modelled; the supplementary service set is not.
       at.positioning: the command surface exists, with no GNSS or network positioning behind it.
       at.test-mode: not a conformance test mode; the AT surface is a modem, not a test instrument.
-      dm.euicc-os-update: the RSP documents and the ES10 path are read; an operating system replacement needs certified keys and is not attempted.
+      dm.euicc-os-update: the RSP documents and the ES10 path are read; an operating system replacement needs certified keys
+        and is not attempted.
       dm.test-profile: test profiles are described in the corpus and not exercised by the crate.
     absent:
-      - conf.rsp-test-rules
-      - conf.rsp-interface
-      - conf.rsp-behaviour
-      - conf.compliance-scheme
-      - conf.m2m-certification
+    - conf.rsp-test-rules
+    - conf.rsp-interface
+    - conf.rsp-behaviour
+    - conf.compliance-scheme
+    - conf.m2m-certification
   nas-5gs:
     simulated:
-      nas5gs.plmn-selection: the modem answers +COPS and +CPOL and keeps a registration state; no NAS registration is sent, because there is no network to send it to.
-      nas5gs.limited-service: the bench can be told to report limited service, and the location status event carries it to the card.
+      nas5gs.plmn-selection: the modem answers +COPS and +CPOL and keeps a registration state; no NAS registration is sent,
+        because there is no network to send it to.
+      nas5gs.limited-service: the bench can be told to report limited service, and the location status event carries it to
+        the card.
+      nas5gs.registration-initial: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and
+        the order is asserted; the NAS octets are not encoded.
+      nas5gs.registration-area: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and
+        the order is asserted; the NAS octets are not encoded.
+      nas5gs.5g-guti: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order
+        is asserted; the NAS octets are not encoded.
+      nas5gs.authentication-request: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order
+        and the order is asserted; the NAS octets are not encoded.
+      nas5gs.authentication-response: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order
+        and the order is asserted; the NAS octets are not encoded.
+      nas5gs.security-mode-command: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order
+        and the order is asserted; the NAS octets are not encoded.
+      nas5gs.requested-nssai: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the
+        order is asserted; the NAS octets are not encoded.
+      nas5gs.allowed-nssai: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the
+        order is asserted; the NAS octets are not encoded.
+      nas5gs.pdu-session-establishment: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order
+        and the order is asserted; the NAS octets are not encoded.
     absent:
-      - nas5gs.snpn-selection
-      - nas5gs.cag-selection
-      - nas5gs.cag-information-list
-      - nas5gs.unified-access-control
-      - nas5gs.reselection-after-reject
-      - nas5gs.registration-initial
-      - nas5gs.registration-update
-      - nas5gs.registration-area
-      - nas5gs.5g-guti
-      - nas5gs.registration-reject
-      - nas5gs.reject-identity
-      - nas5gs.deregistration-ue
-      - nas5gs.deregistration-network
-      - nas5gs.service-request
-      - nas5gs.paging-response
-      - nas5gs.cm-idle
-      - nas5gs.identity-request
-      - nas5gs.suci
-      - nas5gs.authentication-request
-      - nas5gs.authentication-response
-      - nas5gs.authentication-failure
-      - nas5gs.resynchronisation
-      - nas5gs.authentication-cause
-      - nas5gs.key-hierarchy
-      - nas5gs.security-mode-command
-      - nas5gs.initial-nas-security-context
-      - nas5gs.nas-integrity
-      - nas5gs.nas-ciphering
-      - nas5gs.nas-count
-      - nas5gs.integrity-failure
-      - nas5gs.initial-nas-message
-      - nas5gs.requested-nssai
-      - nas5gs.allowed-nssai
-      - nas5gs.nssai-inclusion-mode
-      - nas5gs.pdu-session-establishment
-      - nas5gs.pdu-session-modification
-      - nas5gs.pdu-session-release
-      - nas5gs.5gsm-causes
-      - nas5gs.pdu-session-user-plane
-      - nas5gs.ue-policy-delivery
-      - nas5gs.vps-ursp
-      - nas5gs.nas-context-storage
-      - nas5gs.emergency-registration
-      - nas5gs.emergency-fallback
-      - nas5gs.control-plane-ciot
-      - nas5gs.edrx
-      - nas5gs.psm
-      - nas5gs.sms-over-nas
+    - nas5gs.snpn-selection
+    - nas5gs.cag-selection
+    - nas5gs.cag-information-list
+    - nas5gs.unified-access-control
+    - nas5gs.reselection-after-reject
+    - nas5gs.registration-update
+    - nas5gs.registration-reject
+    - nas5gs.reject-identity
+    - nas5gs.deregistration-ue
+    - nas5gs.deregistration-network
+    - nas5gs.service-request
+    - nas5gs.paging-response
+    - nas5gs.cm-idle
+    - nas5gs.identity-request
+    - nas5gs.suci
+    - nas5gs.authentication-failure
+    - nas5gs.resynchronisation
+    - nas5gs.authentication-cause
+    - nas5gs.key-hierarchy
+    - nas5gs.initial-nas-security-context
+    - nas5gs.nas-integrity
+    - nas5gs.nas-ciphering
+    - nas5gs.nas-count
+    - nas5gs.integrity-failure
+    - nas5gs.initial-nas-message
+    - nas5gs.nssai-inclusion-mode
+    - nas5gs.pdu-session-modification
+    - nas5gs.pdu-session-release
+    - nas5gs.5gsm-causes
+    - nas5gs.pdu-session-user-plane
+    - nas5gs.ue-policy-delivery
+    - nas5gs.vps-ursp
+    - nas5gs.nas-context-storage
+    - nas5gs.emergency-registration
+    - nas5gs.emergency-fallback
+    - nas5gs.control-plane-ciot
+    - nas5gs.edrx
+    - nas5gs.psm
+    - nas5gs.sms-over-nas
   nas-eps-legacy:
     simulated:
-      naslegacy.apn-selection: +CGDCONT stores the context the host asks for, which is the AT face of APN selection and not the ESM procedure.
+      naslegacy.apn-selection: +CGDCONT stores the context the host asks for, which is the AT face of APN selection and not
+        the ESM procedure.
       naslegacy.initial-apn: the modem answers the initial context request with what it was configured with.
       naslegacy.emm-states: the modem reports a registration state over +CEREG; no attach is performed.
     absent:
-      - naslegacy.attach-initial
-      - naslegacy.attach-accepted
-      - naslegacy.attach-rejected
-      - naslegacy.combined-attach
-      - naslegacy.detach-ue
-      - naslegacy.detach-network
-      - naslegacy.tau-normal
-      - naslegacy.tau-combined
-      - naslegacy.guti-reallocation
-      - naslegacy.authentication
-      - naslegacy.authentication-failure
-      - naslegacy.security-mode
-      - naslegacy.nas-count
-      - naslegacy.service-request
-      - naslegacy.paging-eps
-      - naslegacy.paging-cs-fallback
-      - naslegacy.cs-fallback
-      - naslegacy.sms-over-sgs
-      - naslegacy.default-bearer-activation
-      - naslegacy.dedicated-bearer-activation
-      - naslegacy.bearer-modification
-      - naslegacy.bearer-deactivation
-      - naslegacy.pdn-connectivity
-      - naslegacy.pdn-type-selection
-      - naslegacy.bearer-resource-modification
-      - naslegacy.esm-information-request
-      - naslegacy.esm-cause
-      - naslegacy.ims-apn
-      - naslegacy.gmm-states
-      - naslegacy.gprs-attach
-      - naslegacy.gprs-combined-attach
-      - naslegacy.rau
-      - naslegacy.rau-combined
-      - naslegacy.gprs-detach
-      - naslegacy.p-tmsi-reallocation
-      - naslegacy.pdp-context-activation
-      - naslegacy.secondary-pdp-context
-      - naslegacy.pdp-modification
-      - naslegacy.sm-cause
-      - naslegacy.gmm-paging
-      - naslegacy.iu-service-request
-      - naslegacy.umts-initial-direct-transfer
+    - naslegacy.attach-initial
+    - naslegacy.attach-accepted
+    - naslegacy.attach-rejected
+    - naslegacy.combined-attach
+    - naslegacy.detach-ue
+    - naslegacy.detach-network
+    - naslegacy.tau-normal
+    - naslegacy.tau-combined
+    - naslegacy.guti-reallocation
+    - naslegacy.authentication
+    - naslegacy.authentication-failure
+    - naslegacy.security-mode
+    - naslegacy.nas-count
+    - naslegacy.service-request
+    - naslegacy.paging-eps
+    - naslegacy.paging-cs-fallback
+    - naslegacy.cs-fallback
+    - naslegacy.sms-over-sgs
+    - naslegacy.default-bearer-activation
+    - naslegacy.dedicated-bearer-activation
+    - naslegacy.bearer-modification
+    - naslegacy.bearer-deactivation
+    - naslegacy.pdn-connectivity
+    - naslegacy.pdn-type-selection
+    - naslegacy.bearer-resource-modification
+    - naslegacy.esm-information-request
+    - naslegacy.esm-cause
+    - naslegacy.ims-apn
+    - naslegacy.gmm-states
+    - naslegacy.gprs-attach
+    - naslegacy.gprs-combined-attach
+    - naslegacy.rau
+    - naslegacy.rau-combined
+    - naslegacy.gprs-detach
+    - naslegacy.p-tmsi-reallocation
+    - naslegacy.pdp-context-activation
+    - naslegacy.secondary-pdp-context
+    - naslegacy.pdp-modification
+    - naslegacy.sm-cause
+    - naslegacy.gmm-paging
+    - naslegacy.iu-service-request
+    - naslegacy.umts-initial-direct-transfer
   as-radio:
     absent:
-      - nr.ssb-acquisition
-      - nr.mib
-      - nr.sib1
-      - nr.si-message
-      - nr.plmn-selection
-      - nr.cell-selection-s
-      - nr.reselection-priorities
-      - nr.reselection-measurement-rules
-      - nr.reselection-ranking
-      - nr.rrc-setup-request
-      - nr.rrc-setup
-      - nr.rrc-reconfiguration
-      - nr.reconfiguration-with-sync
-      - nr.rrc-reestablishment
-      - nr.rrc-release
-      - nr.rrc-suspend
-      - nr.rrc-resume
-      - nr.rna-update
-      - nr.ra-resource-selection
-      - nr.ra-preamble-transmission
-      - nr.ra-response
-      - nr.timing-advance
-      - nr.uplink-power-control
-      - nr.p-mpr
-      - nr.measurement-reporting
-      - nr.measurement-events
-      - nr.beam-management
-      - nr.beam-failure-recovery
-      - nr.rlm
-      - nr.rlf
-      - nr.drx
-      - nr.handover
-      - nr.redcap
-      - nr.ntn-timing-doppler
-      - nr.ntn-ephemeris-sib19
-      - lte.plmn-selection
-      - lte.cell-selection-s
-      - lte.reselection-priorities
-      - lte.reselection-measurement-rules
-      - lte.reselection-ranking
-      - lte.handover
-      - gsm.c1-cell-selection
-      - gsm.c2-reselection
-      - gsm.bcch-monitoring
+    - nr.ssb-acquisition
+    - nr.mib
+    - nr.sib1
+    - nr.si-message
+    - nr.plmn-selection
+    - nr.reselection-priorities
+    - nr.reselection-measurement-rules
+    - nr.reselection-ranking
+    - nr.rrc-setup-request
+    - nr.rrc-setup
+    - nr.rrc-reconfiguration
+    - nr.reconfiguration-with-sync
+    - nr.rrc-reestablishment
+    - nr.rrc-release
+    - nr.rrc-suspend
+    - nr.rrc-resume
+    - nr.rna-update
+    - nr.ra-resource-selection
+    - nr.ra-preamble-transmission
+    - nr.ra-response
+    - nr.timing-advance
+    - nr.uplink-power-control
+    - nr.p-mpr
+    - nr.measurement-reporting
+    - nr.measurement-events
+    - nr.beam-management
+    - nr.beam-failure-recovery
+    - nr.rlm
+    - nr.rlf
+    - nr.drx
+    - nr.redcap
+    - nr.ntn-timing-doppler
+    - nr.ntn-ephemeris-sib19
+    - lte.plmn-selection
+    - lte.cell-selection-s
+    - lte.reselection-priorities
+    - lte.reselection-measurement-rules
+    - lte.reselection-ranking
+    - lte.handover
+    - gsm.c1-cell-selection
+    - gsm.c2-reselection
+    - gsm.bcch-monitoring
+    simulated:
+      nr.cell-selection-s: Simulated. The cell criterion is the S criterion of TS 38.304 5.2.3.2 computed on a configured
+        signal; the handover is a measurement report, a reconfiguration and a complete, with no radio.
+      nr.handover: Simulated. The cell criterion is the S criterion of TS 38.304 5.2.3.2 computed on a configured signal;
+        the handover is a measurement report, a reconfiguration and a complete, with no radio.
   advanced:
     simulated:
       adv.plmn-manual: +COPS with a manual operator is stored and answered by the modem state machine, with no cell to select.
-      adv.plmn-forbidden-lists: the forbidden list is held by the modem layer and not by NAS, and the card's own list is read from its file.
+      adv.plmn-forbidden-lists: the forbidden list is held by the modem layer and not by NAS, and the card's own list is read
+        from its file.
+      adv.slice-requested-nssai: Simulated. The requested slice list is filtered against what the cell serves, and a list
+        with no common slice is a reject.
     absent:
-      - adv.sidelink-cast-modes
-      - adv.sidelink-resource-allocation
-      - adv.sidelink-sensing
-      - adv.sidelink-pc5-rrc
-      - adv.sidelink-sync
-      - adv.sidelink-harq-feedback
-      - adv.sidelink-drx
-      - adv.sidelink-ue-information
-      - adv.lte-v2x-sidelink
-      - adv.lte-sidelink-communication
-      - adv.sidelink-discovery
-      - adv.prose-relay
-      - adv.mbs-multicast-reception
-      - adv.mbs-broadcast-reception
-      - adv.slice-s-nssai
-      - adv.slice-requested-nssai
-      - adv.slice-roaming-mapping
-      - adv.slice-nsag-reselection
-      - adv.snpn-selection
-      - adv.snpn-cell-search
-      - adv.cag-selection
-      - adv.cag-reselection
-      - adv.ntn-access
-      - adv.ntn-timing-advance
-      - adv.ntn-idle-mobility
-      - adv.ntn-satellite-switch
-      - adv.ntn-discontinuous-coverage
-      - adv.redcap-definition
-      - adv.redcap-access-restrictions
-      - adv.ranging-services
-      - adv.sl-prs
-      - adv.positioning-dl-prs
-      - adv.positioning-geran-lcs
-      - adv.tsn-bridge
-      - adv.ecall-only-mode
-      - adv.urllc
+    - adv.sidelink-cast-modes
+    - adv.sidelink-resource-allocation
+    - adv.sidelink-sensing
+    - adv.sidelink-pc5-rrc
+    - adv.sidelink-sync
+    - adv.sidelink-harq-feedback
+    - adv.sidelink-drx
+    - adv.sidelink-ue-information
+    - adv.lte-v2x-sidelink
+    - adv.lte-sidelink-communication
+    - adv.sidelink-discovery
+    - adv.prose-relay
+    - adv.mbs-multicast-reception
+    - adv.mbs-broadcast-reception
+    - adv.slice-s-nssai
+    - adv.slice-roaming-mapping
+    - adv.slice-nsag-reselection
+    - adv.snpn-selection
+    - adv.snpn-cell-search
+    - adv.cag-selection
+    - adv.cag-reselection
+    - adv.ntn-access
+    - adv.ntn-timing-advance
+    - adv.ntn-idle-mobility
+    - adv.ntn-satellite-switch
+    - adv.ntn-discontinuous-coverage
+    - adv.redcap-definition
+    - adv.redcap-access-restrictions
+    - adv.ranging-services
+    - adv.sl-prs
+    - adv.positioning-dl-prs
+    - adv.positioning-geran-lcs
+    - adv.tsn-bridge
+    - adv.ecall-only-mode
+    - adv.urllc

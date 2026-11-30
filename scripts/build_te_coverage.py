@@ -139,9 +139,12 @@ def main() -> int:
         "* Where it does not, the module that would have to contain the behaviour was read. No RRC, SIB, random "
         "access or handover code exists in the tree, so the whole access stratum is `absent`; that is a property "
         "of the crate, not a judgement about the effort.",
-        "* `simulated` is reserved for behaviour the modem layer fabricates at the AT surface: registration "
-        "state, operator selection, signal quality, PDP context configuration. The card and the host see a "
-        "device that is registered; no NAS message is sent anywhere.",
+        "* `simulated` covers two things, and both are named in the reason beside the entry. The modem layer "
+        "fabricates state at the AT surface: registration, operator selection, signal quality, context "
+        "configuration. The network model in `src/network.rs` runs a procedure for real: Milenage "
+        "authentication checked against the challenge the network issued, an S criterion computed on a "
+        "configured signal, a registration that ends with a GUTI and a PDU session. What neither does is "
+        "encode the NAS octets or transmit anything.",
         "* A verdict of `absent` means no code and no transport that could carry it. It does not mean the "
         "behaviour is unimportant, and several absent entries are the reason the crate cannot be used as a "
         "handset.",
@@ -152,9 +155,10 @@ def main() -> int:
         "with a named gap (T=1 framing exists and the reader will not run it; a supplementary channel opens and "
         "the card refuses to read on it). All 48 USIM and eUICC entries have code, 10 of them reading and "
         "reporting rather than interpreting. 32 of the 38 toolkit entries have code.",
-        "* The gap is the modem, not the card. Nothing in the tree speaks RRC, NAS to a network, IMS or "
-        f"positioning, so {totals['absent']} of 359 entries have no home here, and the {totals['simulated']} that "
-        "look like network behaviour are the AT surface reporting state it was told to report.",
+        "* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no "
+        f"positioning, so {totals['absent']} of 359 entries have no home here. The {totals['simulated']} that "
+        "look like network behaviour are the AT surface reporting state, plus the network model running a "
+        "procedure over a configured cell.",
         "* SET UP CALL and SEND SS are the commands deliberately not performed: the crate answers them as a "
         "terminal with no call stack and no supplementary service set. SEND SHORT MESSAGE sits between the two: "
         "the TPDU builder and +CMGS can send a message, and the proactive command does not.",

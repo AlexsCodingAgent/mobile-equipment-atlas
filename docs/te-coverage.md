@@ -5,11 +5,11 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 | Verdict | Entries | Share of 359 |
 | --- | --- | --- |
 | performed | 122 | 34% |
-| simulated | 7 | 2% |
+| simulated | 19 | 5% |
 | partial | 22 | 6% |
 | decoded | 10 | 3% |
-| absent | 198 | 55% |
-| **do or simulate** | **129** | **36%** |
+| absent | 186 | 52% |
+| **do or simulate** | **141** | **39%** |
 
 `performed` means the emulator executes the equipment side and the bytes are real. `simulated` means it fabricates the counterpart so the card or the host sees the behaviour without a network behind it. The two are added because the question was what it can do or simulate, and they are never added silently: the domain table keeps them apart.
 
@@ -20,11 +20,11 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 | card-interface | 10 | 0 | 2 | 0 | 0 | 10 of 12 (83%) |
 | cat-toolkit | 29 | 0 | 3 | 0 | 6 | 29 of 38 (76%) |
 | usim-euicc | 37 | 0 | 1 | 10 | 0 | 37 of 48 (77%) |
-| nas-5gs | 0 | 2 | 0 | 0 | 48 | 2 of 50 (4%) |
+| nas-5gs | 0 | 11 | 0 | 0 | 39 | 11 of 50 (22%) |
 | nas-eps-legacy | 0 | 3 | 0 | 0 | 42 | 3 of 45 (7%) |
-| as-radio | 0 | 0 | 0 | 0 | 44 | 0 of 44 (0%) |
+| as-radio | 0 | 2 | 0 | 0 | 42 | 2 of 44 (5%) |
 | services | 19 | 0 | 8 | 0 | 17 | 19 of 44 (43%) |
-| advanced | 0 | 2 | 0 | 0 | 36 | 2 of 38 (5%) |
+| advanced | 0 | 3 | 0 | 0 | 35 | 3 of 38 (8%) |
 | management-testing | 27 | 0 | 8 | 0 | 5 | 27 of 40 (68%) |
 
 ## By domain, entry by entry
@@ -165,12 +165,21 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 
 ### nas-5gs
 
-2 of 50.
+11 of 50.
 
 **Simulated**
 
 - `nas5gs.plmn-selection` PLMN selection and the automatic attempt order. the modem answers +COPS and +CPOL and keeps a registration state; no NAS registration is sent, because there is no network to send it to.
 - `nas5gs.limited-service` Limited service state after a refusal. the bench can be told to report limited service, and the location status event carries it to the card.
+- `nas5gs.registration-initial` Initial registration request. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
+- `nas5gs.registration-area` Registration area and the TAI list. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
+- `nas5gs.5g-guti` 5G-GUTI composition and reuse. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
+- `nas5gs.authentication-request` Authentication request and the 5G AKA challenge. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
+- `nas5gs.authentication-response` Authentication response and the response value. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
+- `nas5gs.security-mode-command` NAS security mode command and complete. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
+- `nas5gs.requested-nssai` Requested NSSAI in the registration request. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
+- `nas5gs.allowed-nssai` Allowed NSSAI and the rejected slices. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
+- `nas5gs.pdu-session-establishment` PDU session establishment. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
 
 **Absent**
 
@@ -179,10 +188,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nas5gs.cag-information-list` Storage and update of the CAG information list
 - `nas5gs.unified-access-control` Unified access control and the access category
 - `nas5gs.reselection-after-reject` Reselection after a tracking area or roaming reject
-- `nas5gs.registration-initial` Initial registration request
 - `nas5gs.registration-update` Mobility and periodic registration update
-- `nas5gs.registration-area` Registration area and the TAI list
-- `nas5gs.5g-guti` 5G-GUTI composition and reuse
 - `nas5gs.registration-reject` Registration reject for subscription and network reasons
 - `nas5gs.reject-identity` Identity rejects and the implicit deregistration cause
 - `nas5gs.deregistration-ue` Equipment initiated deregistration
@@ -192,23 +198,17 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nas5gs.cm-idle` Connection management states and their triggers
 - `nas5gs.identity-request` Identity request and the identity response
 - `nas5gs.suci` SUCI construction and the protection scheme
-- `nas5gs.authentication-request` Authentication request and the 5G AKA challenge
-- `nas5gs.authentication-response` Authentication response and the response value
 - `nas5gs.authentication-failure` Authentication failure with a cause and AUTS
 - `nas5gs.resynchronisation` Resynchronisation after a sequence number failure
 - `nas5gs.authentication-cause` Security causes the equipment itself raises
 - `nas5gs.key-hierarchy` Key hierarchy and what the equipment holds
-- `nas5gs.security-mode-command` NAS security mode command and complete
 - `nas5gs.initial-nas-security-context` Initial NAS security context establishment
 - `nas5gs.nas-integrity` NAS integrity protection
 - `nas5gs.nas-ciphering` NAS ciphering
 - `nas5gs.nas-count` NAS counters and replay protection
 - `nas5gs.integrity-failure` Handling a failed integrity check
 - `nas5gs.initial-nas-message` Protection of the initial NAS message
-- `nas5gs.requested-nssai` Requested NSSAI in the registration request
-- `nas5gs.allowed-nssai` Allowed NSSAI and the rejected slices
 - `nas5gs.nssai-inclusion-mode` NSSAI inclusion mode in the access stratum
-- `nas5gs.pdu-session-establishment` PDU session establishment
 - `nas5gs.pdu-session-modification` PDU session modification
 - `nas5gs.pdu-session-release` PDU session release
 - `nas5gs.5gsm-causes` Session management causes and the retry they imply
@@ -280,7 +280,12 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 
 ### as-radio
 
-0 of 44.
+2 of 44.
+
+**Simulated**
+
+- `nr.cell-selection-s` Cell selection criterion S. Simulated. The cell criterion is the S criterion of TS 38.304 5.2.3.2 computed on a configured signal; the handover is a measurement report, a reconfiguration and a complete, with no radio.
+- `nr.handover` Connected mode handover. Simulated. The cell criterion is the S criterion of TS 38.304 5.2.3.2 computed on a configured signal; the handover is a measurement report, a reconfiguration and a complete, with no radio.
 
 **Absent**
 
@@ -289,7 +294,6 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nr.sib1` SIB1, the cell's own advertisement
 - `nr.si-message` SIB scheduling and SI message acquisition
 - `nr.plmn-selection` PLMN search and the report to NAS
-- `nr.cell-selection-s` Cell selection criterion S
 - `nr.reselection-priorities` Reselection priorities and thresholds
 - `nr.reselection-measurement-rules` Reselection measurement rules
 - `nr.reselection-ranking` Intra-frequency ranking
@@ -315,7 +319,6 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nr.rlm` Radio link monitoring
 - `nr.rlf` Radio link failure and the report
 - `nr.drx` Discontinuous reception in connected mode
-- `nr.handover` Connected mode handover
 - `nr.redcap` Reduced capability devices
 - `nr.ntn-timing-doppler` NTN timing advance and Doppler pre-compensation
 - `nr.ntn-ephemeris-sib19` NTN assistance information in SIB19
@@ -388,10 +391,11 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 
 ### advanced
 
-2 of 38.
+3 of 38.
 
 **Simulated**
 
+- `adv.slice-requested-nssai` Requested NSSAI at registration. Simulated. The requested slice list is filtered against what the cell serves, and a list with no common slice is a reject.
 - `adv.plmn-manual` Manual network selection. +COPS with a manual operator is stored and answered by the modem state machine, with no cell to select.
 - `adv.plmn-forbidden-lists` Forbidden network lists. the forbidden list is held by the modem layer and not by NAS, and the card's own list is read from its file.
 
@@ -412,7 +416,6 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `adv.mbs-multicast-reception` MBS multicast reception
 - `adv.mbs-broadcast-reception` MBS broadcast reception
 - `adv.slice-s-nssai` S-NSSAI and the NSSAI sets
-- `adv.slice-requested-nssai` Requested NSSAI at registration
 - `adv.slice-roaming-mapping` Slice mapping in a visited network
 - `adv.slice-nsag-reselection` Slice-based cell reselection
 - `adv.snpn-selection` Stand-alone non-public network selection
@@ -491,11 +494,11 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 
 * Where the crate declares its own capability, that declaration decides: `CLAIMS`, `INTERPRETED_NOT_PERFORMED` and `EVENT_FACILITIES_NOT_OBSERVED` in `src/reference_profile.rs`, and the `Performer` rows in `src/profile_audit.rs`. A command the crate reads and does not perform is `decoded` or `absent`, never `performed`, whatever handler arm exists.
 * Where it does not, the module that would have to contain the behaviour was read. No RRC, SIB, random access or handover code exists in the tree, so the whole access stratum is `absent`; that is a property of the crate, not a judgement about the effort.
-* `simulated` is reserved for behaviour the modem layer fabricates at the AT surface: registration state, operator selection, signal quality, PDP context configuration. The card and the host see a device that is registered; no NAS message is sent anywhere.
+* `simulated` covers two things, and both are named in the reason beside the entry. The modem layer fabricates state at the AT surface: registration, operator selection, signal quality, context configuration. The network model in `src/network.rs` runs a procedure for real: Milenage authentication checked against the challenge the network issued, an S criterion computed on a configured signal, a registration that ends with a GUTI and a PDU session. What neither does is encode the NAS octets or transmit anything.
 * A verdict of `absent` means no code and no transport that could carry it. It does not mean the behaviour is unimportant, and several absent entries are the reason the crate cannot be used as a handset.
 
 ## What this says about the crate
 
 * The card side is where the code is. All 12 card interface entries have code, 10 of them outright and 2 with a named gap (T=1 framing exists and the reader will not run it; a supplementary channel opens and the card refuses to read on it). All 48 USIM and eUICC entries have code, 10 of them reading and reporting rather than interpreting. 32 of the 38 toolkit entries have code.
-* The gap is the modem, not the card. Nothing in the tree speaks RRC, NAS to a network, IMS or positioning, so 198 of 359 entries have no home here, and the 7 that look like network behaviour are the AT surface reporting state it was told to report.
+* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 186 of 359 entries have no home here. The 19 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
 * SET UP CALL and SEND SS are the commands deliberately not performed: the crate answers them as a terminal with no call stack and no supplementary service set. SEND SHORT MESSAGE sits between the two: the TPDU builder and +CMGS can send a message, and the proactive command does not.
