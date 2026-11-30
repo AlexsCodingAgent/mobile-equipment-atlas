@@ -268,8 +268,14 @@ domains:
         derived, no RRC message is protected.'
       nas5gs.requested-nssai: 'Encoded: Nssai and S_Nssai in src/nas5g.rs build the element (IEI 2F, one to eight slices,
         each a length and a value) and the registration request carries it. te net --wire shows 2F 02 01 01.'
-      nas5gs.allowed-nssai: 'Encoded: the allowed NSSAI under identifier 15 in the registration accept, decoded back by a
-        test.'
+      nas5gs.allowed-nssai: 'Both halves of the entry are now encoded. The allowed NSSAI travels under identifier 15 in the
+        registration accept, and the rejected slices under 11: each rejected entry''s own first octet carries its length in
+        the high nibble and its cause in the low three bits, so 11 02 10 09 is one slice whose length is 1 and whose cause
+        is 0, not available in the current PLMN. te net --slices 1,9 allows one slice and rejects the other in the same accept,
+        and the transcript names the rejected slice with its cause. All three causes of 9.11.3.46 are named, the list is capped
+        at the clause''s eight, and reserved causes and lengths other than one or four are refused. Not encoded: the extended
+        rejected NSSAI (9.11.3.75) with its per-entry back-off timer value, which needs a document this corpus lacks for the
+        timer''s unit.'
       nas5gs.pdu-session-establishment: 'Encoded both ways: request 2E 05 01 C1 01 01 11; accept 2E 05 01 C2 11 with a default
         QoS rule, Session-AMBR and the PDU address. Packet filter components are encoded from the clause''s identifiers (01
         match-all, 10/11 IPv4, 30 protocol, 40/41 local port and range, 50/51 remote, 60 SPI, 70 TOS, 80 flow label, 87 Ethertype)
