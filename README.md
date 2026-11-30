@@ -69,6 +69,18 @@ them, and the entries in those areas rest on the architecture and access stratum
 An entry in one of those areas is a statement about what could be read, and the citation shows exactly how far
 that reading went.
 
+## Measured against an implementation
+
+`docs/te-coverage.md` is the atlas joined to `tuddenham_TE` (a terminal emulator for a live eUICC): every entry
+gets one verdict, performed, simulated, partial, decoded or absent, and the page names the entries behind each
+count. `scripts/build_te_coverage.py` refuses to run if a single entry has no verdict, so the number can never
+drift ahead of the table.
+
+The short version, at te `76a656a`: **129 of 359 entries do or simulate (36 percent)**, 22 partial, 10 decoded
+and 198 absent. The absent half is almost entirely the radio and the network: no RRC, no NAS to a network, no
+IMS, no positioning. The card side is where that repository is strongest, which is the shape of the thing: a
+terminal reads a card, it does not carry a call.
+
 ## Adding a domain
 
 1. Copy the shape of an existing file in `catalogue/`. The `domain` field is a slug and must be unique.
