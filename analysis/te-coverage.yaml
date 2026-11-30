@@ -256,7 +256,9 @@ domains:
       nas5gs.authentication-request: 'Encoded: AuthenticationRequest in src/nas5g.rs builds 7E 00 56 with ngKSI, ABBA as LV,
         RAND at 21 and AUTN at 20; te net --wire prints it. RES* is still the eight-octet Milenage RES, not the derived sixteen,
         and the doc says so.'
-      nas5gs.authentication-response: 'Encoded: the response parameter at 2D, printed by te net --wire.'
+      nas5gs.authentication-response: 'Encoded and derived: the terminal sends a sixteen-octet RES*, computed per 33.501 Annex
+        A.4 from CK||IK, the serving network name, RAND and RES, and the network compares XRES*. KAUSF, KSEAF and KAMF are
+        derived as well. No KDF test vector exists in the corpus, so the derivation is pinned by construction.'
       nas5gs.security-mode-command: 'Encoded: algorithms, ngKSI and the replayed capabilities as LV of four. The bitmap positions
         inside those four octets are carried, not derived from a terminal profile.'
       nas5gs.requested-nssai: 'Encoded: Nssai and S_Nssai in src/nas5g.rs build the element (IEI 2F, one to eight slices,
