@@ -5,11 +5,11 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 | Verdict | Entries | Share of 359 |
 | --- | --- | --- |
 | performed | 124 | 35% |
-| simulated | 20 | 6% |
+| simulated | 22 | 6% |
 | partial | 22 | 6% |
 | decoded | 10 | 3% |
-| absent | 183 | 51% |
-| **do or simulate** | **144** | **40%** |
+| absent | 181 | 50% |
+| **do or simulate** | **146** | **41%** |
 
 `performed` means the emulator executes the equipment side and the bytes are real. `simulated` means it fabricates the counterpart so the card or the host sees the behaviour without a network behind it. The two are added because the question was what it can do or simulate, and they are never added silently: the domain table keeps them apart.
 
@@ -20,7 +20,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 | card-interface | 10 | 0 | 2 | 0 | 0 | 10 of 12 (83%) |
 | cat-toolkit | 31 | 0 | 3 | 0 | 4 | 31 of 38 (82%) |
 | usim-euicc | 37 | 0 | 1 | 10 | 0 | 37 of 48 (77%) |
-| nas-5gs | 0 | 12 | 0 | 0 | 38 | 12 of 50 (24%) |
+| nas-5gs | 0 | 14 | 0 | 0 | 36 | 14 of 50 (28%) |
 | nas-eps-legacy | 0 | 3 | 0 | 0 | 42 | 3 of 45 (7%) |
 | as-radio | 0 | 2 | 0 | 0 | 42 | 2 of 44 (5%) |
 | services | 19 | 0 | 8 | 0 | 17 | 19 of 44 (43%) |
@@ -165,7 +165,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 
 ### nas-5gs
 
-12 of 50.
+14 of 50.
 
 **Simulated**
 
@@ -177,10 +177,12 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nas5gs.registration-reject` Registration reject for subscription and network reasons. Encoded: REGISTRATION REJECT with a 5GMM cause. All thirty-two causes of 9.11.3.2 are named, and te net --slices 9 sends 7E 00 44 3E (cause 62).
 - `nas5gs.authentication-request` Authentication request and the 5G AKA challenge. Encoded: AuthenticationRequest in src/nas5g.rs builds 7E 00 56 with ngKSI, ABBA as LV, RAND at 21 and AUTN at 20; te net --wire prints it. RES* is still the eight-octet Milenage RES, not the derived sixteen, and the doc says so.
 - `nas5gs.authentication-response` Authentication response and the response value. Encoded and derived: the terminal sends a sixteen-octet RES*, computed per 33.501 Annex A.4 from CK||IK, the serving network name, RAND and RES, and the network compares XRES*. KAUSF, KSEAF and KAMF are derived as well. No KDF test vector exists in the corpus, so the derivation is pinned by construction.
+- `nas5gs.key-hierarchy` Key hierarchy and what the equipment holds. Derived: K_AUSF from CK||IK, the serving network name and SQN xor AK, then K_SEAF and K_AMF, per 33.501 Annex A, with SHA-256 and HMAC written in-tree. te net --wire prints all three. The AS keys below K_AMF (K_gNB, NH, K_NG-RAN*) are not derived, and no KDF test vector exists in the corpus, so the derivation is pinned by construction.
 - `nas5gs.security-mode-command` NAS security mode command and complete. Encoded: algorithms, ngKSI and the replayed capabilities as LV of four. The bitmap positions inside those four octets are carried, not derived from a terminal profile.
 - `nas5gs.requested-nssai` Requested NSSAI in the registration request. Encoded: Nssai and S_Nssai in src/nas5g.rs build the element (IEI 2F, one to eight slices, each a length and a value) and the registration request carries it. te net --wire shows 2F 02 01 01.
 - `nas5gs.allowed-nssai` Allowed NSSAI and the rejected slices. Encoded: the allowed NSSAI under identifier 15 in the registration accept, decoded back by a test.
 - `nas5gs.pdu-session-establishment` PDU session establishment. Encoded both ways: request 2E 05 01 C1 01 01 11; accept 2E 05 01 C2 11 with a default QoS rule, Session-AMBR and the PDU address. Packet filter components are encoded from the clause's identifiers (01 match-all, 10/11 IPv4, 30 protocol, 40/41 local port and range, 50/51 remote, 60 SPI, 70 TOS, 80 flow label, 87 Ethertype) with the clause's exclusivity rules enforced at encode time.
+- `nas5gs.pdu-session-release` PDU session release. Encoded both ways: release request 2E 05 02 D1 59 24 with cause 36, release complete 2E 05 02 D3, driven by te net --release. Releasing a session the network never granted is refused.
 
 **Absent**
 
@@ -201,7 +203,6 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nas5gs.authentication-failure` Authentication failure with a cause and AUTS
 - `nas5gs.resynchronisation` Resynchronisation after a sequence number failure
 - `nas5gs.authentication-cause` Security causes the equipment itself raises
-- `nas5gs.key-hierarchy` Key hierarchy and what the equipment holds
 - `nas5gs.initial-nas-security-context` Initial NAS security context establishment
 - `nas5gs.nas-integrity` NAS integrity protection
 - `nas5gs.nas-ciphering` NAS ciphering
@@ -210,7 +211,6 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nas5gs.initial-nas-message` Protection of the initial NAS message
 - `nas5gs.nssai-inclusion-mode` NSSAI inclusion mode in the access stratum
 - `nas5gs.pdu-session-modification` PDU session modification
-- `nas5gs.pdu-session-release` PDU session release
 - `nas5gs.5gsm-causes` Session management causes and the retry they imply
 - `nas5gs.pdu-session-user-plane` The user plane a session provides
 - `nas5gs.ue-policy-delivery` UE policy delivery over NAS
@@ -500,5 +500,5 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 ## What this says about the crate
 
 * The card side is where the code is. All 12 card interface entries have code, 10 of them outright and 2 with a named gap (T=1 framing exists and the reader will not run it; a supplementary channel opens and the card refuses to read on it). All 48 USIM and eUICC entries have code, 10 of them reading and reporting rather than interpreting. 32 of the 38 toolkit entries have code.
-* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 183 of 359 entries have no home here. The 20 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
+* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 181 of 359 entries have no home here. The 22 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
 * SET UP CALL and SEND SS are the commands deliberately not performed: the crate answers them as a terminal with no call stack and no supplementary service set. SEND SHORT MESSAGE sits between the two: the TPDU builder and +CMGS can send a message, and the proactive command does not.
