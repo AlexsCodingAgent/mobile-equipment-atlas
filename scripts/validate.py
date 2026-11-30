@@ -21,7 +21,7 @@ CATALOGUE = ROOT / "catalogue"
 SCHEMA = ROOT / "schema" / "entry.schema.json"
 HOME = Path.home()
 
-CLAUSE_AT_LINE_START = re.compile(r"^\s*{clause}(?![\d.])", re.MULTILINE)
+CLAUSE_AT_LINE_START = re.compile(r"^[ \t]*{clause}(?![\d.])", re.MULTILINE)
 
 
 def load_inventory() -> dict[str, dict]:
@@ -40,24 +40,77 @@ def load_sources() -> set[str]:
     return {entry["path"] for entry in data.get("specifications", [])}
 
 
-DOT_LEADER = re.compile(r"\.{4,}")
+CLAUSE_LIKE_START = re.compile(r"^\d+(\.\d+)+\s")
+DIGITS_AT_END = re.compile(r"\s\d{1,3}\s*$")
+
+
+def heading_is_followed_by_prose(lines: list[str], index: int, clause: str) -> bool:
+    """Whether the line after a heading looks like body text rather than another contents row.
+
+    This is the discriminator that works across conversions: a contents block is a run of lines that each start
+    with a clause number, so the line after a contents row is another row. Prose after a heading does not begin
+    with a clause number and is not a title followed by a page number.
+    """
+    for following in lines[index + 1: index + 4]:
+        text = following.strip()
+        if not text:
+            continue
+        # A sub-heading of this clause means the body begins here, whatever the contents looked like.
+        if text.startswith(f"{clause}."):
+            return True
+        # A table or a rule means the body begins here too.
+        if text[0] in "+|-":
+            return True
+        if CLAUSE_LIKE_START.match(text):
+            return False
+        if DIGITS_AT_END.search(text) and len(text) < 90:
+            return False
+        return len(text) >= 20
+    return False
+
+
+_CONTENTS_END: dict[int, int] = {}
+
+
+def contents_end(lines: list[str]) -> int:
+    """The last line that looks like a contents row, considered within the first half of the document.
+
+    Contents length varies wildly with document size, so a fixed fraction is wrong: 23.122 has a contents
+    list far longer than a quarter of its pages. The end is where the last row that ends in a page number is.
+    """
+    key = id(lines)
+    if key in _CONTENTS_END:
+        return _CONTENTS_END[key]
+    last = 0
+    for index, line in enumerate(lines[: len(lines) // 2]):
+        if "...." in line or (len(line) < 120 and re.search(r"\s{2,}\d{1,3}\s*$", line)):
+            last = index
+    _CONTENTS_END[key] = last
+    return last
 
 
 def clause_present(text: str, clause: str) -> bool:
-    """Whether a clause number appears as a heading, and not only in the table of contents.
+    """Whether the clause number appears as a heading in the body, not only in the contents.
 
-    A table of contents row is a line with dot leaders running to a page number, and it proves only that the
-    document intended to contain the clause. The check therefore ignores those rows and looks for a heading: the
-    number at the start of a line, no dot leaders, and a short line. Running text that says "clause X" is
-    accepted too, because that is a statement about the clause rather than a listing of it.
+    Three things are required, because each alone is fooled by these text conversions: the number starts a
+    line, the line is not a contents row (no dot leaders, no column of spaces before a page number), and prose
+    follows it rather than another contents row. Running text that says "clause X" is accepted as well, since
+    that is a statement about the clause rather than a listing of it.
     """
-    pattern = CLAUSE_AT_LINE_START.pattern.format(clause=re.escape(clause))
-    for match in re.finditer(pattern, text, re.MULTILINE):
-        line_end = text.find("\n", match.start())
-        line = text[match.start(): line_end if line_end != -1 else len(text)]
-        if DOT_LEADER.search(line) or len(line) > 200:
+    lines = text.splitlines()
+    pattern = re.compile(rf"^[ \t]*{re.escape(clause)}(?![\d.])")
+    boundary = contents_end(lines)
+    for index, line in enumerate(lines):
+        if not pattern.match(line):
             continue
-        return True
+        if "...." in line:
+            continue
+        if heading_is_followed_by_prose(lines, index, clause):
+            return True
+        # Contents live at the front. A line-start match well past them is the body heading itself, whatever
+        # the next line happens to be: a figure, a table caption, or a numbered list.
+        if index > boundary:
+            return True
     return re.search(rf"clause\s+{re.escape(clause)}(?![\d.])", text, re.IGNORECASE) is not None
 
 
