@@ -328,7 +328,6 @@ domains:
     - nas5gs.initial-nas-message
     - nas5gs.nssai-inclusion-mode
     - nas5gs.pdu-session-modification
-    - nas5gs.5gsm-causes
     - nas5gs.pdu-session-user-plane
     - nas5gs.ue-policy-delivery
     - nas5gs.vps-ursp
@@ -344,6 +343,12 @@ domains:
         result, and the SMS indication (F-) in a configuration update takes it away again. What is missing is the short message:
         no SMS-SUBMIT or SMS-DELIVER from 23.040 is encoded, so the payload of a transport is the caller''s bytes rather than
         something this codec built.'
+      nas5gs.5gsm-causes: 'Half of it is octets and half is behaviour. The causes themselves are all forty values of 9.11.4.2
+        with their descriptions, carried in the messages that must carry them: the authentication failure, the network''s
+        PDU session release command (2E psi pti D3 cause, cause mandatory) and the terminal''s release request. What is missing
+        is the decision the entry describes: no retry, wait or do-not-repeat classification is implemented, and the back-off
+        timer value (37) is refused by name because its one octet packs a value and a unit whose encoding is in TS 24.008,
+        which is not in this corpus. A terminal here can read why it was rejected and cannot tell how long to wait.'
   nas-eps-legacy:
     simulated:
       naslegacy.apn-selection: +CGDCONT stores the context the host asks for, which is the AT face of APN selection and not
