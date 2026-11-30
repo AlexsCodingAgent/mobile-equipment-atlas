@@ -253,12 +253,12 @@ domains:
         the order is asserted; the NAS octets are not encoded.
       nas5gs.5g-guti: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order
         is asserted; the NAS octets are not encoded.
-      nas5gs.authentication-request: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order
-        and the order is asserted; the NAS octets are not encoded.
-      nas5gs.authentication-response: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order
-        and the order is asserted; the NAS octets are not encoded.
-      nas5gs.security-mode-command: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order
-        and the order is asserted; the NAS octets are not encoded.
+      nas5gs.authentication-request: 'Encoded: AuthenticationRequest in src/nas5g.rs builds 7E 00 56 with ngKSI, ABBA as LV,
+        RAND at 21 and AUTN at 20; te net --wire prints it. RES* is still the eight-octet Milenage RES, not the derived sixteen,
+        and the doc says so.'
+      nas5gs.authentication-response: 'Encoded: the response parameter at 2D, printed by te net --wire.'
+      nas5gs.security-mode-command: 'Encoded: algorithms, ngKSI and the replayed capabilities as LV of four. The bitmap positions
+        inside those four octets are carried, not derived from a terminal profile.'
       nas5gs.requested-nssai: 'Encoded: Nssai and S_Nssai in src/nas5g.rs build the element (IEI 2F, one to eight slices,
         each a length and a value) and the registration request carries it. te net --wire shows 2F 02 01 01.'
       nas5gs.allowed-nssai: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the
