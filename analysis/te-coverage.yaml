@@ -289,6 +289,10 @@ domains:
         7E 00 55. The indication is read as the type 1 element it is (1101, two spare bits, registration-requested, acknowledgement).
         Driven by te net --config-update; the registration reports the new GUTI afterwards. TAI list, service area list and
         network name are not encoded.'
+      nas5gs.deregistration-network: 'Both directions encoded: request 7E 00 47 F1 with an optional cause under 58, accept
+        7E 00 48. The type element''s switch-off bit is refused by the decoder in this direction, since the clause makes it
+        spare. Driven by te net --deregister. After the exchange the registration is cleared, and a test asserts that the
+        service request, the configuration update and the de-registration itself all refuse without one.'
     absent:
     - nas5gs.snpn-selection
     - nas5gs.cag-selection
@@ -298,7 +302,6 @@ domains:
     - nas5gs.registration-update
     - nas5gs.reject-identity
     - nas5gs.deregistration-ue
-    - nas5gs.deregistration-network
     - nas5gs.paging-response
     - nas5gs.cm-idle
     - nas5gs.suci
