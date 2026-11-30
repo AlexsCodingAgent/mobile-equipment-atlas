@@ -6,9 +6,9 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 | --- | --- | --- |
 | performed | 124 | 34% |
 | simulated | 30 | 8% |
-| partial | 26 | 7% |
+| partial | 27 | 8% |
 | decoded | 10 | 3% |
-| absent | 170 | 47% |
+| absent | 169 | 47% |
 | **do or simulate** | **154** | **43%** |
 
 `performed` means the emulator executes the equipment side and the bytes are real. `simulated` means it fabricates the counterpart so the card or the host sees the behaviour without a network behind it. The two are added because the question was what it can do or simulate, and they are never added silently: the domain table keeps them apart.
@@ -20,7 +20,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 | card-interface | 10 | 0 | 2 | 0 | 0 | 10 of 12 (83%) |
 | cat-toolkit | 31 | 0 | 3 | 0 | 4 | 31 of 38 (82%) |
 | usim-euicc | 37 | 0 | 1 | 10 | 0 | 37 of 48 (77%) |
-| nas-5gs | 0 | 22 | 4 | 0 | 25 | 22 of 51 (43%) |
+| nas-5gs | 0 | 22 | 5 | 0 | 24 | 22 of 51 (43%) |
 | nas-eps-legacy | 0 | 3 | 0 | 0 | 42 | 3 of 45 (7%) |
 | as-radio | 0 | 2 | 0 | 0 | 42 | 2 of 44 (5%) |
 | services | 19 | 0 | 8 | 0 | 17 | 19 of 44 (43%) |
@@ -194,6 +194,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 
 **Partial**
 
+- `nas5gs.nssai-inclusion-mode` NSSAI inclusion mode in the access stratum. The element is encoded in both directions and nothing acts on it, which is the distinction the entry turns on. NSSAI inclusion mode is a type 1 element at half-octet identifier A-, so A0 is mode A and A2 is mode C, with bits 4 and 3 spare and refused when set; it closes the registration accept (7E 00 42 ... 15 02 01 01 A0) and is stored in the NAS context because Annex C.1 lists NSSAI inclusion mode among the parameters an equipment keeps. What is absent is the entry's actual subject, operating in the mode: the corpus holds the coding of 9.11.3.37A and not what modes A to D change on the air, so nothing in the model includes or omits an NSSAI because of the value. A terminal here can receive the instruction and cannot follow it.
 - `nas5gs.pdu-session-modification` PDU session modification. The exchange is encoded: the network's command C7 with an optional 5GSM cause under 59, the terminal's complete CC, and the terminal's request C5. What the messages cannot do is modify anything: the session-AMBR, the QoS rules, the requested QoS rules and the QoS flow descriptions are all named in the tables and none is encoded, so a modification from this terminal is four octets that request nothing, and the network's command can only carry a cause. The session survives the exchange, which is the one behaviour a test can assert.
 - `nas5gs.5gsm-causes` Session management causes and the retry they imply. Half of it is octets and half is behaviour. The causes themselves are all forty values of 9.11.4.2 with their descriptions, carried in the messages that must carry them: the authentication failure, the network's PDU session release command (2E psi pti D3 cause, cause mandatory) and the terminal's release request. What is missing is the decision the entry describes: no retry, wait or do-not-repeat classification is implemented, and the back-off timer value (37) is refused by name because its one octet packs a value and a unit whose encoding is in TS 24.008, which is not in this corpus. A terminal here can read why it was rejected and cannot tell how long to wait.
 - `nas5gs.pdu-session-user-plane` The user plane a session provides. Two of the entry's three claims are on the wire. The session management message is now sent inside a NAS transport with container type N1 SM (7E 00 67 01 00 07 <seven octets of SM message> 12 05), which is what the entry's 'embedded in NAS transport messages' describes, and the session's type and address are the PDU address element's own octets (29 05 01 0A 2D 00 02) rather than a string. The third claim is untouched: no user data is passed, before or after a service request, because nothing in this repository carries a data path.
@@ -218,7 +219,6 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nas5gs.nas-count` NAS counters and replay protection
 - `nas5gs.integrity-failure` Handling a failed integrity check
 - `nas5gs.initial-nas-message` Protection of the initial NAS message
-- `nas5gs.nssai-inclusion-mode` NSSAI inclusion mode in the access stratum
 - `nas5gs.ue-policy-delivery` UE policy delivery over NAS
 - `nas5gs.vps-ursp` Visited network URSP configuration
 - `nas5gs.emergency-registration` Emergency registration and the support indications
@@ -504,5 +504,5 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 ## What this says about the crate
 
 * The card side is where the code is. All 12 card interface entries have code, 10 of them outright and 2 with a named gap (T=1 framing exists and the reader will not run it; a supplementary channel opens and the card refuses to read on it). All 48 USIM and eUICC entries have code, 10 of them reading and reporting rather than interpreting. 32 of the 38 toolkit entries have code.
-* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 170 of 359 entries have no home here. The 30 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
+* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 169 of 359 entries have no home here. The 30 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
 * SET UP CALL and SEND SS are the commands deliberately not performed: the crate answers them as a terminal with no call stack and no supplementary service set. SEND SHORT MESSAGE sits between the two: the TPDU builder and +CMGS can send a message, and the proactive command does not.

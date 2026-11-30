@@ -342,7 +342,6 @@ domains:
     - nas5gs.nas-count
     - nas5gs.integrity-failure
     - nas5gs.initial-nas-message
-    - nas5gs.nssai-inclusion-mode
     - nas5gs.ue-policy-delivery
     - nas5gs.vps-ursp
     - nas5gs.emergency-registration
@@ -372,6 +371,13 @@ domains:
         which is what the entry''s ''embedded in NAS transport messages'' describes, and the session''s type and address are
         the PDU address element''s own octets (29 05 01 0A 2D 00 02) rather than a string. The third claim is untouched: no
         user data is passed, before or after a service request, because nothing in this repository carries a data path.'
+      nas5gs.nssai-inclusion-mode: 'The element is encoded in both directions and nothing acts on it, which is the distinction
+        the entry turns on. NSSAI inclusion mode is a type 1 element at half-octet identifier A-, so A0 is mode A and A2 is
+        mode C, with bits 4 and 3 spare and refused when set; it closes the registration accept (7E 00 42 ... 15 02 01 01
+        A0) and is stored in the NAS context because Annex C.1 lists NSSAI inclusion mode among the parameters an equipment
+        keeps. What is absent is the entry''s actual subject, operating in the mode: the corpus holds the coding of 9.11.3.37A
+        and not what modes A to D change on the air, so nothing in the model includes or omits an NSSAI because of the value.
+        A terminal here can receive the instruction and cannot follow it.'
   nas-eps-legacy:
     simulated:
       naslegacy.apn-selection: +CGDCONT stores the context the host asks for, which is the AT face of APN selection and not
