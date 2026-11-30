@@ -296,6 +296,14 @@ domains:
         7E 00 48. The type element''s switch-off bit is refused by the decoder in this direction, since the clause makes it
         spare. Driven by te net --deregister. After the exchange the registration is cleared, and a test asserts that the
         service request, the configuration update and the de-registration itself all refuse without one.'
+      nas5gs.deregistration-ue: 'Both directions encoded: 7E 00 45 F9 with switch off, 7E 00 46 for the accept. The type element
+        is direction-aware: decode_from_ue accepts the switch-off bit and decode refuses it, and a network-originated request
+        that sets it fails to encode. Driven by te net --deregister-ue --switch-off; the registration is cleared afterwards
+        and the test asserts a second de-registration is refused.'
+      nas5gs.authentication-failure: 'Encoded with a mandatory cause and an optional AUTS under 30 with fourteen octets: 7E
+        00 59 15 30 0E <14 octets> is cause 21, synch failure, with the parameter that lets the network resynchronise. The
+        message is encoded and the AUTS is carried, not computed: AUTS needs the card''s keys, so the resynchronisation entry
+        stays absent rather than claiming a value nothing derived.'
     absent:
     - nas5gs.snpn-selection
     - nas5gs.cag-selection
@@ -304,11 +312,9 @@ domains:
     - nas5gs.reselection-after-reject
     - nas5gs.registration-update
     - nas5gs.reject-identity
-    - nas5gs.deregistration-ue
     - nas5gs.paging-response
     - nas5gs.cm-idle
     - nas5gs.suci
-    - nas5gs.authentication-failure
     - nas5gs.resynchronisation
     - nas5gs.authentication-cause
     - nas5gs.initial-nas-security-context
