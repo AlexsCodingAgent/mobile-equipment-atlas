@@ -327,10 +327,11 @@ domains:
     - nas5gs.edrx
     - nas5gs.psm
     partial:
-      nas5gs.sms-over-nas: 'The transport half exists: te net --transport emits 7E 00 67 02 <len> <payload> with container
-        type 2 (SMS), the downlink form 7E 00 68 is encoded too, and both enforce that an SMS carries no PDU session identity.
-        What is missing is the SMS itself: no SMS-SUBMIT or SMS-DELIVER from 23.040 is encoded, the payload is the caller''s
-        bytes, and the SMS-supported indication this entry''s me_role describes is not in the registration request.'
+      nas5gs.sms-over-nas: 'Two of the three halves are on the wire: the terminal asks for SMS over NAS in the 5GS update
+        type (53, bit 1, so the registration request ends 53 01 01), the network answers in bit 4 of the 5GS registration
+        result, and the SMS indication (F-) in a configuration update takes it away again. What is missing is the short message:
+        no SMS-SUBMIT or SMS-DELIVER from 23.040 is encoded, so the payload of a transport is the caller''s bytes rather than
+        something this codec built.'
   nas-eps-legacy:
     simulated:
       naslegacy.apn-selection: +CGDCONT stores the context the host asks for, which is the AT face of APN selection and not
