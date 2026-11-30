@@ -252,8 +252,9 @@ domains:
       nas5gs.registration-area: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and
         the order is asserted; the NAS octets are not encoded.
       nas5gs.5g-guti: 'Encoded: a 5G-GUTI as a mobile identity with type 010, carrying the PLMN, AMF region, a ten-bit set
-        identifier, a six-bit pointer and the TMSI, inside an encoded registration accept. A test decodes the emitted bytes
-        back to the GUTI the procedure reports.'
+        identifier, a six-bit pointer and the 32-bit 5G-TMSI, eleven octets of value. It appears in the accept as a TLV-E
+        element under 77, so the element is fourteen octets: identifier, two of length, eleven of value. A test asserts that
+        against the 8.2.7 table''s Length column, which is how the one-octet length it had been encoded with was found.'
       nas5gs.authentication-request: 'Encoded: AuthenticationRequest in src/nas5g.rs builds 7E 00 56 with ngKSI, ABBA as LV,
         RAND at 21 and AUTN at 20; te net --wire prints it. RES* is still the eight-octet Milenage RES, not the derived sixteen,
         and the doc says so.'
