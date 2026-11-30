@@ -261,8 +261,11 @@ domains:
       nas5gs.authentication-response: 'Encoded and derived: the terminal sends a sixteen-octet RES*, computed per 33.501 Annex
         A.4 from CK||IK, the serving network name, RAND and RES, and the network compares XRES*. KAUSF, KSEAF and KAMF are
         derived as well. No KDF test vector exists in the corpus, so the derivation is pinned by construction.'
-      nas5gs.security-mode-command: 'Encoded: algorithms, ngKSI and the replayed capabilities as LV of four. The bitmap positions
-        inside those four octets are carried, not derived from a terminal profile.'
+      nas5gs.security-mode-command: 'Both directions encoded: 7E 00 5D 22 00 02 E0 E0 selects NEA2 with NIA2 and replays the
+        UE security capability as an LV element, and 7E 00 5E is the complete. The replay is the same object the registration
+        request declares (2E 02 E0 E0), and a test decodes both messages and compares them, because the previous version carried
+        four raw octets of EEA/EIA support with no 5GS algorithms at all. Nothing here activates AS security: the keys are
+        derived, no RRC message is protected.'
       nas5gs.requested-nssai: 'Encoded: Nssai and S_Nssai in src/nas5g.rs build the element (IEI 2F, one to eight slices,
         each a length and a value) and the registration request carries it. te net --wire shows 2F 02 01 01.'
       nas5gs.allowed-nssai: 'Encoded: the allowed NSSAI under identifier 15 in the registration accept, decoded back by a
