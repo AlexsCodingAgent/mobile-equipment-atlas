@@ -288,9 +288,13 @@ domains:
         vector exists in the corpus, so the derivations are pinned by construction.'
       nas5gs.pdu-session-release: 'Encoded both ways: release request 2E 05 02 D1 59 24 with cause 36, release complete 2E
         05 02 D3, driven by te net --release. Releasing a session the network never granted is refused.'
-      nas5gs.identity-request: 'Encoded both ways: request 7E 00 5B 01 with the identity type in the low half octet (001 SUCI,
-        010 5G-S-TMSI, 011 IMEI, 100 IMEISV, 101 MAC), response 7E 00 5C 00 0D <suci> as an LV-E mobile identity. te net --identity
-        drives it, and a test ties the answer to the SUCI the registration already sent.'
+      nas5gs.identity-request: 'Encoded both ways and answered for every type a network may ask for: 7E 00 5B 01/02/03/04
+        request SUCI, 5G-GUTI, IMEI and IMEISV, and the response 7E 00 5C <len> <value> carries what the terminal holds -
+        SUCI from the SUPI, 5G-GUTI from the accept the network granted, IMEI and IMEISV from the equipment. The IMEI''s fifteenth
+        digit is a Luhn check digit over the other fourteen (TS 23.003 6.2.1), computed rather than copied, so 3B 65 39 08
+        53 46 83 90 reads back as 356938035643809. A terminal holding nothing of the kind asked for answers 000 no identity
+        (7E 00 5C 00 01 00), and a network asking for 000 is refused because 000 is an answer. MAC address is answered as
+        no identity, and no encrypted SUPI (protection scheme 1 or 2) is built.'
       nas5gs.service-request: 'Both directions: request 7E 00 4C <key set|type> 00 07 <5G-S-TMSI>; accept 7E 00 4E 50 02 <bitmap>;
         reject 7E 00 4D <cause>. The identity is decoded out of the registration accept rather than copied. Service types
         are the grid''s zero-based values (0 signalling, 1 data). T3346 and the EAP message in the reject are not encoded.'
@@ -306,10 +310,11 @@ domains:
         is direction-aware: decode_from_ue accepts the switch-off bit and decode refuses it, and a network-originated request
         that sets it fails to encode. Driven by te net --deregister-ue --switch-off; the registration is cleared afterwards
         and the test asserts a second de-registration is refused.'
-      nas5gs.authentication-failure: 'Encoded with a mandatory cause and an optional AUTS under 30 with fourteen octets: 7E
-        00 59 15 30 0E <14 octets> is cause 21, synch failure, with the parameter that lets the network resynchronise. The
-        message is encoded and the AUTS is carried, not computed: AUTS needs the card''s keys, so the resynchronisation entry
-        stays absent rather than claiming a value nothing derived.'
+      nas5gs.authentication-failure: 'Encoded with a mandatory cause and the AUTS under 30 with fourteen octets: 7E 00 59
+        15 30 0E <conc 6><MAC-S 8> is cause 21, synch failure. AUTS is now computed rather than carried: Conc(SQN_MS) is the
+        terminal''s counter under f5* and MAC-S is f1* over an AMF of all zeros (33.102 6.3.3), built from the subscriber''s
+        K and OPc and verified by the network before it adopts the counter. Covered by the resynchronisation entry, which
+        runs the loop end to end.'
       nas5gs.registration-update: 'Both kinds encoded: 7E 00 41 72 (mobility) and 73 (periodic), each carrying the last visited
         TAI at identifier 52 - a type 3 element with no length octet, PLMN packed as the GUTI packs it, three-octet TAC. The
         accept reuses the granted result and carries no GUTI, and a test asserts the terminal''s identity is unchanged afterwards.
