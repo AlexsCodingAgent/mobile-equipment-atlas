@@ -123,6 +123,11 @@ def write_index(rows: list[tuple[int, str, str, int, str]], total: int) -> None:
     for number, domain, title, count, page in rows:
         lines.append(f"| {number} | {title} (`{domain}`) | {count} | [{page}](docs/{page}) |")
     lines.append("")
+    lines.append(
+        "Specifications cited, with counts: [docs/specifications.md](docs/specifications.md). "
+        "The wider corpus this was read from is in `sources/specs.yaml`."
+    )
+    lines.append("")
     (ROOT / "INDEX.md").write_text("\n".join(lines))
 
 

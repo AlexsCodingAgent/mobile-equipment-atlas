@@ -5,716 +5,859 @@ count: 143
 specifications:
 - path: gsma-specs/3gpp/docs/22022-j00.txt
   spec: 3GPP TS 22.022
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 66430
 - path: gsma-specs/3gpp/docs/23003-k00.txt
   spec: 3GPP TS 23.003
-  version: k00
+  version: 20.0.0
+  file_version: k00
   family: 3gpp
   bytes: 549197
 - path: gsma-specs/3gpp/docs/23003-k10.txt
   spec: 3GPP TS 23.003
-  version: k10
+  version: 20.1.0
+  file_version: k10
   family: 3gpp
   bytes: 676203
 - path: gsma-specs/3gpp/docs/23038-k00.txt
   spec: 3GPP TS 23.038
-  version: k00
+  version: 20.0.0
+  file_version: k00
   family: 3gpp
   bytes: 728851
 - path: gsma-specs/3gpp/docs/23040-j00.txt
   spec: 3GPP TS 23.040
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 415653
 - path: gsma-specs/3gpp/docs/23040-k00.txt
   spec: 3GPP TS 23.040
-  version: k00
+  version: 20.0.0
+  file_version: k00
   family: 3gpp
   bytes: 603113
 - path: gsma-specs/3gpp/docs/23041-k00.txt
   spec: 3GPP TS 23.041
-  version: k00
+  version: 20.0.0
+  file_version: k00
   family: 3gpp
   bytes: 775603
 - path: gsma-specs/3gpp/docs/23060-j00.txt
   spec: 3GPP TS 23.060
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 1549591
 - path: gsma-specs/3gpp/docs/23122-k00.txt
   spec: 3GPP TS 23.122
-  version: k00
+  version: 20.0.0
+  file_version: k00
   family: 3gpp
   bytes: 613489
 - path: gsma-specs/3gpp/docs/23122-k10.txt
   spec: 3GPP TS 23.122
-  version: k10
+  version: 20.1.0
+  file_version: k10
   family: 3gpp
   bytes: 968435
 - path: gsma-specs/3gpp/docs/23401-k10.txt
   spec: 3GPP TS 23.401
-  version: k10
+  version: 20.1.0
+  file_version: k10
   family: 3gpp
   bytes: 2246412
 - path: gsma-specs/3gpp/docs/23501-k30.txt
   spec: 3GPP TS 23.501
-  version: k30
+  version: 20.3.0
+  file_version: k30
   family: 3gpp
   bytes: 5203641
 - path: gsma-specs/3gpp/docs/23502-k30.txt
   spec: 3GPP TS 23.502
-  version: k30
+  version: 20.3.0
+  file_version: k30
   family: 3gpp
   bytes: 5319551
 - path: gsma-specs/3gpp/docs/24007-k00.txt
   spec: 3GPP TS 24.007
-  version: k00
+  version: 20.0.0
+  file_version: k00
   family: 3gpp
   bytes: 360019
 - path: gsma-specs/3gpp/docs/24008-k00.txt
   spec: 3GPP TS 24.008
-  version: k00
+  version: 20.0.0
+  file_version: k00
   family: 3gpp
   bytes: 2201994
 - path: gsma-specs/3gpp/docs/24011-k00.txt
   spec: 3GPP TS 24.011
-  version: k00
+  version: 20.0.0
+  file_version: k00
   family: 3gpp
   bytes: 212860
 - path: gsma-specs/3gpp/docs/24080-j40.txt
   spec: 3GPP TS 24.080
-  version: j40
+  version: 19.4.0
+  file_version: j40
   family: 3gpp
   bytes: 210405
 - path: gsma-specs/3gpp/docs/24301-k10.txt
   spec: 3GPP TS 24.301
-  version: k10
+  version: 20.1.0
+  file_version: k10
   family: 3gpp
   bytes: 7131300
 - path: gsma-specs/3gpp/docs/24302-j00.txt
   spec: 3GPP TS 24.302
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 1098832
 - path: gsma-specs/3gpp-extra/24341-j00.txt
   spec: 3GPP TS 24.341
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 144858
 - path: gsma-specs/3gpp/docs/24501-k10.txt
   spec: 3GPP TS 24.501
   version: k10
+  file_version: k10
   family: 3gpp
   bytes: 15767601
 - path: gsma-specs/3gpp/docs/25101-j00.txt
   spec: 3GPP TS 25.101
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 4125957
 - path: gsma-specs/3gpp/docs/25133-j00.txt
   spec: 3GPP TS 25.133
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 3476249
 - path: gsma-specs/3gpp/docs/25301-j00.txt
   spec: 3GPP TS 25.301
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 138847
 - path: gsma-specs/3gpp/docs/25304-j10.txt
   spec: 3GPP TS 25.304
-  version: j10
+  version: 19.1.0
+  file_version: j10
   family: 3gpp
   bytes: 289026
 - path: gsma-specs/3gpp/docs/25321-j00.txt
   spec: 3GPP TS 25.321
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 871090
 - path: gsma-specs/3gpp/docs/25322-j00.txt
   spec: 3GPP TS 25.322
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 328886
 - path: gsma-specs/3gpp/docs/25323-j00.txt
   spec: 3GPP TS 25.323
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 128747
 - path: gsma-specs/3gpp/docs/25331-j01.txt
   spec: 3GPP TS 25.331
-  version: j01
+  version: 19.0.1
+  file_version: j01
   family: 3gpp
   bytes: 9148305
 - path: gsma-specs/3gpp/docs/27005-j00.txt
   spec: 3GPP TS 27.005
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 234079
 - path: gsma-specs/at-command-set/27005-j00.txt
   spec: 3GPP TS 27.005
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 234079
 - path: gsma-specs/3gpp/docs/27007-j60.txt
   spec: 3GPP TS 27.007
-  version: j60
+  version: 19.6.0
+  file_version: j60
   family: 3gpp
   bytes: 1163688
 - path: gsma-specs/at-command-set/27007-j60.txt
   spec: 3GPP TS 27.007
-  version: j60
+  version: 19.6.0
+  file_version: j60
   family: 3gpp
   bytes: 1163688
 - path: gsma-specs/3gpp/docs/27007-k00.txt
   spec: 3GPP TS 27.007
-  version: k00
+  version: 20.0.0
+  file_version: k00
   family: 3gpp
   bytes: 2036099
 - path: gsma-specs/at-command-set/27007-k00.txt
   spec: 3GPP TS 27.007
-  version: k00
+  version: 20.0.0
+  file_version: k00
   family: 3gpp
   bytes: 2036099
 - path: gsma-specs/3gpp/docs/27010-j00.txt
   spec: 3GPP TS 27.010
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 165751
 - path: gsma-specs/at-command-set/27010-j00.txt
   spec: 3GPP TS 27.010
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 165751
 - path: gsma-specs/3gpp/docs/27060-j00.txt
   spec: 3GPP TS 27.060
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 72550
 - path: gsma-specs/at-command-set/27060-j00.txt
   spec: 3GPP TS 27.060
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 72550
 - path: gsma-specs/3gpp/docs/29002-j10.txt
   spec: 3GPP TS 29.002
-  version: j10
+  version: 19.1.0
+  file_version: j10
   family: 3gpp
   bytes: 1479413
 - path: gsma-specs/3gpp/docs/29060-j00.txt
   spec: 3GPP TS 29.060
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 1096576
 - path: gsma-specs/3gpp/docs/29061-k10.txt
   spec: 3GPP TS 29.061
-  version: k10
+  version: 20.1.0
+  file_version: k10
   family: 3gpp
   bytes: 1076229
 - path: gsma-specs/3gpp/docs/29274-k00.txt
   spec: 3GPP TS 29.274
-  version: k00
+  version: 20.0.0
+  file_version: k00
   family: 3gpp
   bytes: 7322018
 - path: gsma-specs/3gpp/docs/29281-j20.txt
   spec: 3GPP TS 29.281
-  version: j20
+  version: 19.2.0
+  file_version: j20
   family: 3gpp
   bytes: 154773
 - path: gsma-specs/3gpp/docs/31101-j00.txt
   spec: 3GPP TS 31.101
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 53987
 - path: gsma-specs/3gpp/docs/31102-j50.txt
   spec: 3GPP TS 31.102
-  version: j50
+  version: 19.5.0
+  file_version: j50
   family: 3gpp
   bytes: 823776
 - path: gsma-specs/3gpp/docs/31102-k00.txt
   spec: 3GPP TS 31.102
-  version: k00
+  version: 20.0.0
+  file_version: k00
   family: 3gpp
   bytes: 3119942
 - path: gsma-specs/3gpp/docs/31103-e11.txt
   spec: 3GPP TS 31.103
-  version: e11
+  version: 14.1.1
+  file_version: e11
   family: 3gpp
   bytes: 150701
 - path: gsma-specs/3gpp/docs/31111-j40.txt
   spec: 3GPP TS 31.111
-  version: j40
+  version: 19.4.0
+  file_version: j40
   family: 3gpp
   bytes: 789207
 - path: gsma-specs/3gpp/docs/31115-j00.txt
   spec: 3GPP TS 31.115
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 37211
 - path: gsma-specs/3gpp/docs/31116-j00.txt
   spec: 3GPP TS 31.116
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 14809
 - path: gsma-specs/3gpp/docs/31130-j20.txt
   spec: 3GPP TS 31.130
-  version: j20
+  version: 19.2.0
+  file_version: j20
   family: 3gpp
   bytes: 84828
 - path: gsma-specs/3gpp/docs/31133-j00.txt
   spec: 3GPP TS 31.133
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 23839
 - path: gsma-specs/3gpp/docs/33102-j10.txt
   spec: 3GPP TS 33.102
-  version: j10
+  version: 19.1.0
+  file_version: j10
   family: 3gpp
   bytes: 217581
 - path: gsma-specs/3gpp/docs/33401-j20.txt
   spec: 3GPP TS 33.401
-  version: j20
+  version: 19.2.0
+  file_version: j20
   family: 3gpp
   bytes: 557307
 - path: gsma-specs/3gpp/docs/33501-k20.txt
   spec: 3GPP TS 33.501
-  version: k20
+  version: 20.2.0
+  file_version: k20
   family: 3gpp
   bytes: 1354139
 - path: gsma-specs/3gpp/docs/35205-j00.txt
   spec: 3GPP TS 35.205
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 34900
 - path: gsma-specs/3gpp/docs/35206-j00.txt
   spec: 3GPP TS 35.206
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 81834
 - path: gsma-specs/3gpp/docs/35207-j00.txt
   spec: 3GPP TS 35.207
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 56769
 - path: gsma-specs/3gpp/docs/35231-j00.txt
   spec: 3GPP TS 35.231
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 38398
 - path: gsma-specs/3gpp/docs/35232-j00.txt
   spec: 3GPP TS 35.232
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 76806
 - path: gsma-specs/3gpp/docs/35233-j00.txt
   spec: 3GPP TS 35.233
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 37534
 - path: gsma-specs/3gpp/docs/36101-k10.txt
   spec: 3GPP TS 36.101
   version: k10
+  file_version: k10
   family: 3gpp
   bytes: 6301682
 - path: gsma-specs/3gpp/docs/36212-j30.txt
   spec: 3GPP TS 36.212
-  version: j30
+  version: 19.3.0
+  file_version: j30
   family: 3gpp
   bytes: 1170851
 - path: gsma-specs/3gpp/docs/36214-j00.txt
   spec: 3GPP TS 36.214
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 243390
 - path: gsma-specs/3gpp/docs/36300-j20.txt
   spec: 3GPP TS 36.300
-  version: j20
+  version: 19.2.0
+  file_version: j20
   family: 3gpp
   bytes: 1599410
 - path: gsma-specs/3gpp/docs/36304-j30.txt
   spec: 3GPP TS 36.304
-  version: j30
+  version: 19.3.0
+  file_version: j30
   family: 3gpp
   bytes: 401690
 - path: gsma-specs/3gpp/docs/36306-j30.txt
   spec: 3GPP TS 36.306
-  version: j30
+  version: 19.3.0
+  file_version: j30
   family: 3gpp
   bytes: 1052711
 - path: gsma-specs/3gpp/docs/36321-j30.txt
   spec: 3GPP TS 36.321
-  version: j30
+  version: 19.3.0
+  file_version: j30
   family: 3gpp
   bytes: 736356
 - path: gsma-specs/3gpp/docs/36322-j00.txt
   spec: 3GPP TS 36.322
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 257039
 - path: gsma-specs/3gpp/docs/36323-j00.txt
   spec: 3GPP TS 36.323
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 174494
 - path: gsma-specs/3gpp/docs/36331-j40.txt
   spec: 3GPP TS 36.331
-  version: j40
+  version: 19.4.0
+  file_version: j40
   family: 3gpp
   bytes: 14851022
 - path: gsma-specs/3gpp/docs/38211-j50.txt
   spec: 3GPP TS 38.211
-  version: j50
+  version: 19.5.0
+  file_version: j50
   family: 3gpp
   bytes: 1290490
 - path: gsma-specs/3gpp/docs/38212-j40.txt
   spec: 3GPP TS 38.212
-  version: j40
+  version: 19.4.0
+  file_version: j40
   family: 3gpp
   bytes: 2935176
 - path: gsma-specs/3gpp/docs/38213-j50.txt
   spec: 3GPP TS 38.213
-  version: j50
+  version: 19.5.0
+  file_version: j50
   family: 3gpp
   bytes: 1604056
 - path: gsma-specs/3gpp/docs/38214-j50.txt
   spec: 3GPP TS 38.214
-  version: j50
+  version: 19.5.0
+  file_version: j50
   family: 3gpp
   bytes: 2135715
 - path: gsma-specs/3gpp/docs/38215-j40.txt
   spec: 3GPP TS 38.215
-  version: j40
+  version: 19.4.0
+  file_version: j40
   family: 3gpp
   bytes: 421812
 - path: gsma-specs/3gpp/docs/38300-j40.txt
   spec: 3GPP TS 38.300
-  version: j40
+  version: 19.4.0
+  file_version: j40
   family: 3gpp
   bytes: 1234562
 - path: gsma-specs/3gpp/docs/38304-j30.txt
   spec: 3GPP TS 38.304
-  version: j30
+  version: 19.3.0
+  file_version: j30
   family: 3gpp
   bytes: 326944
 - path: gsma-specs/3gpp/docs/38306-j40.txt
   spec: 3GPP TS 38.306
-  version: j40
+  version: 19.4.0
+  file_version: j40
   family: 3gpp
   bytes: 20833239
 - path: gsma-specs/3gpp/docs/38321-j40.txt
   spec: 3GPP TS 38.321
-  version: j40
+  version: 19.4.0
+  file_version: j40
   family: 3gpp
   bytes: 1436107
 - path: gsma-specs/3gpp/docs/38322-j30.txt
   spec: 3GPP TS 38.322
-  version: j30
+  version: 19.3.0
+  file_version: j30
   family: 3gpp
   bytes: 82286
 - path: gsma-specs/3gpp/docs/38323-j10.txt
   spec: 3GPP TS 38.323
-  version: j10
+  version: 19.1.0
+  file_version: j10
   family: 3gpp
   bytes: 145022
 - path: gsma-specs/3gpp/docs/38331-j40.txt
   spec: 3GPP TS 38.331
-  version: j40
+  version: 19.4.0
+  file_version: j40
   family: 3gpp
   bytes: 17835332
 - path: gsma-specs/3gpp/docs/43059-j00.txt
   spec: 3GPP TS 43.059
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 233371
 - path: gsma-specs/3gpp/docs/43064-j00.txt
   spec: 3GPP TS 43.064
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 397058
 - path: gsma-specs/3gpp/docs/44003-j00.txt
   spec: 3GPP TS 44.003
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 24193
 - path: gsma-specs/3gpp/docs/44006-j00.txt
   spec: 3GPP TS 44.006
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 194028
 - path: gsma-specs/3gpp/docs/44018-j00.txt
   spec: 3GPP TS 44.018
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 5761008
 - path: gsma-specs/3gpp/docs/44060-j00.txt
   spec: 3GPP TS 44.060
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 9543242
 - path: gsma-specs/3gpp/docs/45001-j00.txt
   spec: 3GPP TS 45.001
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 356544
 - path: gsma-specs/3gpp/docs/45002-j00.txt
   spec: 3GPP TS 45.002
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 347792
 - path: gsma-specs/3gpp/docs/45003-j00.txt
   spec: 3GPP TS 45.003
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 974173
 - path: gsma-specs/3gpp/docs/45004-j00.txt
   spec: 3GPP TS 45.004
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 48753
 - path: gsma-specs/3gpp/docs/45005-j00.txt
   spec: 3GPP TS 45.005
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 897952
 - path: gsma-specs/3gpp/docs/45008-j00.txt
   spec: 3GPP TS 45.008
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 1229337
 - path: gsma-specs/3gpp/docs/45010-j00.txt
   spec: 3GPP TS 45.010
-  version: j00
+  version: 19.0.0
+  file_version: j00
   family: 3gpp
   bytes: 96500
 - path: gsma-specs/etsi/ETSI-TS-101-220-v19.0.0.txt
   spec: ETSI TS 101 220
   version: 19.0.0
+  file_version: 19.0.0
   family: etsi
   bytes: 134511
 - path: gsma-specs/etsi/ETSI-TS-102-127-v15.0.0.txt
   spec: ETSI TS 102 127
   version: 15.0.0
+  file_version: 15.0.0
   family: etsi
   bytes: 171852
 - path: gsma-specs/etsi/ETSI-TS-102-221-v18.4.0.txt
   spec: ETSI TS 102 221
   version: 18.4.0
+  file_version: 18.4.0
   family: etsi
   bytes: 772556
 - path: gsma-specs/etsi/ETSI-TS-102-222-v17.0.0.txt
   spec: ETSI TS 102 222
   version: 17.0.0
+  file_version: 17.0.0
   family: etsi
   bytes: 103364
 - path: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
   spec: ETSI TS 102 223
   version: 18.3.0
+  file_version: 18.3.0
   family: etsi
   bytes: 911245
 - path: gsma-specs/etsi/ETSI-TS-102-225-v19.0.0.txt
   spec: ETSI TS 102 225
   version: 19.0.0
+  file_version: 19.0.0
   family: etsi
   bytes: 82474
 - path: gsma-specs/etsi/ETSI-TS-102-226-v19.0.0.txt
   spec: ETSI TS 102 226
   version: 19.0.0
+  file_version: 19.0.0
   family: etsi
   bytes: 178383
 - path: gsma-specs/etsi/ETSI-TS-102-240-v18.0.0.txt
   spec: ETSI TS 102 240
   version: 18.0.0
+  file_version: 18.0.0
   family: etsi
   bytes: 87237
 - path: gsma-specs/etsi/ETSI-TS-102-241-v18.1.0.txt
   spec: ETSI TS 102 241
   version: 18.1.0
+  file_version: 18.1.0
   family: etsi
   bytes: 186343
 - path: gsma-specs/etsi/ETSI-TS-102-671-v19.0.0.txt
   spec: ETSI TS 102 671
   version: 19.0.0
+  file_version: 19.0.0
   family: etsi
   bytes: 65750
 - path: gsma-specs/etsi/ETSI-TS-102-705-v18.0.0.txt
   spec: ETSI TS 102 705
   version: 18.0.0
+  file_version: 18.0.0
   family: etsi
   bytes: 51999
 - path: gsma-specs/etsi/ETSI-TS-131-103-v14.1.1.txt
   spec: ETSI TS 131 103
   version: 14.1.1
+  file_version: 14.1.1
   family: etsi
   bytes: 150701
 - path: gsma-specs/pdf/SGP.01-v4.0.txt
   spec: GSMA SGP.01
   version: '4.0'
+  file_version: '4.0'
   family: gsma
   bytes: 244294
 - path: gsma-specs/txt/SGP.02-v4.2.txt
   spec: GSMA SGP.02
   version: '4.2'
+  file_version: '4.2'
   family: gsma
   bytes: 1259432
 - path: gsma-specs/pdf/SGP.03-v7.0.txt
   spec: GSMA SGP.03
   version: '7.0'
+  file_version: '7.0'
   family: gsma
   bytes: 35487
 - path: gsma-specs/txt/SGP.06-v2.3.txt
   spec: GSMA SGP.06
   version: '2.3'
+  file_version: '2.3'
   family: gsma
   bytes: 36332
 - path: gsma-specs/txt/SGP.07-v2.3.txt
   spec: GSMA SGP.07
   version: '2.3'
+  file_version: '2.3'
   family: gsma
   bytes: 85410
 - path: gsma-specs/txt/SGP.08-v1.4.txt
   spec: GSMA SGP.08
   version: '1.4'
+  file_version: '1.4'
   family: gsma
   bytes: 38231
 - path: gsma-specs/txt/SGP.14-v2.3.txt
   spec: GSMA SGP.14
   version: '2.3'
+  file_version: '2.3'
   family: gsma
   bytes: 123121
 - path: gsma-specs/pdf/SGP.16-v1.1.txt
   spec: GSMA SGP.16
   version: '1.1'
+  file_version: '1.1'
   family: gsma
   bytes: 25622
 - path: gsma-specs/txt/SGP.17-1-v1.1.txt
   spec: GSMA SGP.17-1
   version: '1.1'
+  file_version: '1.1'
   family: gsma
   bytes: 189600
 - path: gsma-specs/txt/SGP.17-2-v1.0.txt
   spec: GSMA SGP.17-2
   version: '1.0'
+  file_version: '1.0'
   family: gsma
   bytes: 196817
 - path: gsma-specs/txt/SGP.17-3-v1.0.txt
   spec: GSMA SGP.17-3
   version: '1.0'
+  file_version: '1.0'
   family: gsma
   bytes: 192570
 - path: gsma-specs/txt/SGP.18-v1.2.txt
   spec: GSMA SGP.18
   version: '1.2'
+  file_version: '1.2'
   family: gsma
   bytes: 19908
 - path: gsma-specs/txt/SGP.21-v2.7.txt
   spec: GSMA SGP.21
   version: '2.7'
+  file_version: '2.7'
   family: gsma
   bytes: 251944
 - path: gsma-specs/txt/SGP.21-v3.1.txt
   spec: GSMA SGP.21
   version: '3.1'
+  file_version: '3.1'
   family: gsma
   bytes: 332932
 - path: gsma-specs/txt/SGP.22-v2.2.2.txt
   spec: GSMA SGP.22
   version: 2.2.2
+  file_version: 2.2.2
   family: gsma
   bytes: 703103
 - path: gsma-specs/txt/SGP.22-v2.7.txt
   spec: GSMA SGP.22
   version: '2.7'
+  file_version: '2.7'
   family: gsma
   bytes: 798983
 - path: gsma-specs/txt/SGP.22-v3.1.txt
   spec: GSMA SGP.22
   version: '3.1'
+  file_version: '3.1'
   family: gsma
   bytes: 1331930
 - path: gsma-specs/txt/SGP.23-v1.16.txt
   spec: GSMA SGP.23
   version: '1.16'
+  file_version: '1.16'
   family: gsma
   bytes: 3464006
 - path: gsma-specs/txt/SGP.23-1-v3.1.2.txt
   spec: GSMA SGP.23-1
   version: 3.1.2
+  file_version: 3.1.2
   family: gsma
   bytes: 2578929
 - path: gsma-specs/txt/SGP.23-1-v3.1.3.txt
   spec: GSMA SGP.23-1
   version: 3.1.3
+  file_version: 3.1.3
   family: gsma
   bytes: 2646218
 - path: gsma-specs/txt/SGP.24-v3.1.txt
   spec: GSMA SGP.24
   version: '3.1'
+  file_version: '3.1'
   family: gsma
   bytes: 73111
 - path: gsma-specs/txt/SGP.24-v3.2.1.txt
   spec: GSMA SGP.24
   version: 3.2.1
+  file_version: 3.2.1
   family: gsma
   bytes: 69557
 - path: gsma-specs/txt/SGP.25-v2.txt
   spec: GSMA SGP.25
-  version: '2'
+  version: '2.1'
+  file_version: '2'
   family: gsma
   bytes: 430682
 - path: gsma-specs/txt/SGP.26-v3.0.2.txt
   spec: GSMA SGP.26
   version: 3.0.2
+  file_version: 3.0.2
   family: gsma
   bytes: 156683
 - path: gsma-specs/txt/SGP.27-v1.0.txt
   spec: GSMA SGP.27
   version: '1.0'
+  file_version: '1.0'
   family: gsma
   bytes: 40557
 - path: gsma-specs/pdf/SGP.28-v1.0.txt
   spec: GSMA SGP.28
   version: '1.0'
+  file_version: '1.0'
   family: gsma
   bytes: 19716
 - path: gsma-specs/txt/SGP.29-v1.1.txt
   spec: GSMA SGP.29
   version: '1.1'
+  file_version: '1.1'
   family: gsma
   bytes: 23611
 - path: gsma-specs/txt/SGP.31-v1.3.txt
   spec: GSMA SGP.31
   version: '1.3'
+  file_version: '1.3'
   family: gsma
   bytes: 133468
 - path: gsma-specs/txt/SGP.32-v1.2.txt
   spec: GSMA SGP.32
   version: '1.2'
+  file_version: '1.2'
   family: gsma
   bytes: 610919
 - path: gsma-specs/txt/SGP.32-v1.3.txt
   spec: GSMA SGP.32
   version: '1.3'
+  file_version: '1.3'
   family: gsma
   bytes: 606310
 - path: gsma-specs/txt/SGP.33-1-v1.2.txt
   spec: GSMA SGP.33-1
   version: '1.2'
+  file_version: '1.2'
   family: gsma
   bytes: 556741
 - path: gsma-specs/txt/SGP.33-2-v1.2.txt
   spec: GSMA SGP.33-2
   version: '1.2'
+  file_version: '1.2'
   family: gsma
   bytes: 457558
 - path: gsma-specs/txt/SGP.33-3-v1.2.txt
   spec: GSMA SGP.33-3
   version: '1.2'
+  file_version: '1.2'
   family: gsma
   bytes: 178466
 - path: gsma-specs/txt/SGP.41-v1.0.txt
   spec: GSMA SGP.41
   version: '1.0'
+  file_version: '1.0'
   family: gsma
   bytes: 54037

@@ -24,6 +24,14 @@ HOME = Path.home()
 CLAUSE_AT_LINE_START = re.compile(r"^\s*{clause}(?![\d.])", re.MULTILINE)
 
 
+def load_inventory() -> dict[str, dict]:
+    path = ROOT / "sources" / "specs.yaml"
+    if not path.exists():
+        return {}
+    data = yaml.safe_load(path.read_text()) or {}
+    return {entry["path"]: entry for entry in data.get("specifications", [])}
+
+
 def load_sources() -> set[str]:
     path = ROOT / "sources" / "specs.yaml"
     if not path.exists():
@@ -32,14 +40,23 @@ def load_sources() -> set[str]:
     return {entry["path"] for entry in data.get("specifications", [])}
 
 
-def clause_present(text: str, clause: str) -> bool:
-    """Whether a clause number appears where a clause number belongs.
+DOT_LEADER = re.compile(r"\.{4,}")
 
-    Two forms are accepted, because specifications use both: the number at the start of a line (the heading of
-    the clause itself, or a row in a table of contents), and the phrase "clause X" in running text.
+
+def clause_present(text: str, clause: str) -> bool:
+    """Whether a clause number appears as a heading, and not only in the table of contents.
+
+    A table of contents row is a line with dot leaders running to a page number, and it proves only that the
+    document intended to contain the clause. The check therefore ignores those rows and looks for a heading: the
+    number at the start of a line, no dot leaders, and a short line. Running text that says "clause X" is
+    accepted too, because that is a statement about the clause rather than a listing of it.
     """
     pattern = CLAUSE_AT_LINE_START.pattern.format(clause=re.escape(clause))
-    if re.search(pattern, text, re.MULTILINE):
+    for match in re.finditer(pattern, text, re.MULTILINE):
+        line_end = text.find("\n", match.start())
+        line = text[match.start(): line_end if line_end != -1 else len(text)]
+        if DOT_LEADER.search(line) or len(line) > 200:
+            continue
         return True
     return re.search(rf"clause\s+{re.escape(clause)}(?![\d.])", text, re.IGNORECASE) is not None
 
@@ -47,7 +64,8 @@ def clause_present(text: str, clause: str) -> bool:
 def main() -> int:
     schema = json.loads(SCHEMA.read_text())
     validator = Draft202012Validator(schema)
-    known_sources = load_sources()
+    inventory = load_inventory()
+    known_sources = set(inventory)
 
     problems: list[str] = []
     seen: dict[str, str] = {}
@@ -94,6 +112,15 @@ def main() -> int:
                     continue
                 if source not in cache:
                     cache[source] = source.read_text(errors="ignore")
+                head = cache[source][:4000]
+                stated = spec["version"] in head or spec["version"] == inventory.get(
+                    spec["source"], {}
+                ).get("file_version")
+                if not stated:
+                    problems.append(
+                        f"{path.name}: {identifier}: version {spec['version']} is not what "
+                        f"{spec['source']} states about itself"
+                    )
                 if clause_present(cache[source], spec["clause"]):
                     totals["clauses_verified"] += 1
                 else:

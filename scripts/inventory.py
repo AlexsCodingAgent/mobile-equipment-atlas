@@ -24,6 +24,29 @@ THREE_GPP = re.compile(r"^(?P<number>\d{5})-(?P<version>[a-z]\d{2})\.txt$")
 DOCX_TWIN = re.compile(r"^(?P<number>\d{5})-(?P<version>[a-z]\d{2})_")
 
 
+VERSION_PATTERNS = (
+    re.compile(r"\bV(\d+\.\d+\.\d+)\b"),
+    re.compile(r"\bversion\s+(\d+\.\d+(?:\.\d+)?)\b", re.IGNORECASE),
+    re.compile(r"\bV(\d+\.\d+)\b"),
+)
+
+
+def version_from_cover(path: Path) -> str | None:
+    """The version the document states about itself.
+
+    File names are not versions: this corpus contains a 38.300 whose file name says j40 and whose cover says
+    V19.4.0. The cover wins, because the cover is what the reader of the citation will find.
+    """
+    try:
+        head = path.read_text(errors="ignore")[:3000]
+    except OSError:
+        return None
+    for pattern in VERSION_PATTERNS:
+        if match := pattern.search(head):
+            return match.group(1)
+    return None
+
+
 def describe(path: Path) -> dict | None:
     name = path.name
     family = "other"
@@ -50,10 +73,12 @@ def describe(path: Path) -> dict | None:
     else:
         return None
 
+    cover_version = version_from_cover(path)
     return {
         "path": str(path.relative_to(Path.home())),
         "spec": spec,
-        "version": version,
+        "version": cover_version or version,
+        "file_version": version,
         "family": family,
         "bytes": path.stat().st_size,
     }
