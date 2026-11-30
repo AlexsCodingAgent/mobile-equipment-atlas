@@ -222,7 +222,7 @@ Sends a short message the card composed, to the destination the card named or to
 
 - An SMS on the network that the user never typed
 
-See also `services.sms-submit`.
+See also `sms.submit`.
 
 ### SET UP CALL
 

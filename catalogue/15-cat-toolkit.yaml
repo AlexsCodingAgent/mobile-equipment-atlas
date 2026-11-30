@@ -178,7 +178,7 @@ entries:
     observable:
       - An SMS on the network that the user never typed
     related:
-      - services.sms-submit
+      - sms.submit
 
   - id: cat.set-up-call
     title: SET UP CALL

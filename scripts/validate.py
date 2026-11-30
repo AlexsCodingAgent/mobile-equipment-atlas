@@ -126,6 +126,15 @@ def main() -> int:
     cache: dict[Path, str] = {}
 
     files = sorted(CATALOGUE.glob("*.yaml"))
+    known_ids: set[str] = set()
+    for path in files:
+        try:
+            data = yaml.safe_load(path.read_text()) or {}
+        except yaml.YAMLError:
+            continue
+        for entry in data.get("entries", []) or []:
+            if isinstance(entry, dict) and isinstance(entry.get("id"), str):
+                known_ids.add(entry["id"])
     if not files:
         print("no catalogue files found", file=sys.stderr)
         return 1
@@ -152,6 +161,10 @@ def main() -> int:
             if identifier in seen:
                 problems.append(f"{path.name}: duplicate id {identifier} (also in {seen[identifier]})")
             seen[identifier] = path.name
+
+            for other in entry.get("related", []):
+                if other not in known_ids:
+                    problems.append(f"{path.name}: {identifier}: related entry does not exist: {other}")
 
             for spec in entry["specs"]:
                 totals["citations"] += 1

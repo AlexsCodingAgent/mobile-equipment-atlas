@@ -148,7 +148,7 @@ Asks the card whether it has a command waiting, either for the current applicati
 - 80 F2 00 00 answered 91 xx when a command is pending
 - A 63 xx or 9000 answer when the card has nothing to say
 
-See also `cat.poll-interval`.
+See also `cat.polling`.
 
 ### SELECT by file identifier and by DF name
 
