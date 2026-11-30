@@ -190,9 +190,18 @@ def main() -> int:
                 if clause_present(cache[source], spec["clause"]):
                     totals["clauses_verified"] += 1
                 else:
+                    # The text length and the count of line-start matches go into the message: a heading that is
+                    # absent and a file that was read short look identical from the outside, and one run in this
+                    # repository reported a missing clause that two later runs found. Instrumentation beats a shrug.
+                    starts = sum(
+                        1
+                        for line in cache[source].splitlines()
+                        if re.match(rf"^[ \t]*{re.escape(spec['clause'])}(?![\d.])", line)
+                    )
                     problems.append(
                         f"{path.name}: {identifier}: {spec['spec']} clause {spec['clause']} "
-                        f"not found in {spec['source']}"
+                        f"not found in {spec['source']} "
+                        f"({len(cache[source])} characters read, {starts} line-start matches)"
                     )
 
     print(
