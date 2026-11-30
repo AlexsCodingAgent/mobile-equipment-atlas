@@ -251,8 +251,9 @@ domains:
         and the packing rule for the two type-1 elements, which the doc names.'
       nas5gs.registration-area: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and
         the order is asserted; the NAS octets are not encoded.
-      nas5gs.5g-guti: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order
-        is asserted; the NAS octets are not encoded.
+      nas5gs.5g-guti: 'Encoded: a 5G-GUTI as a mobile identity with type 010, carrying the PLMN, AMF region, a ten-bit set
+        identifier, a six-bit pointer and the TMSI, inside an encoded registration accept. A test decodes the emitted bytes
+        back to the GUTI the procedure reports.'
       nas5gs.authentication-request: 'Encoded: AuthenticationRequest in src/nas5g.rs builds 7E 00 56 with ngKSI, ABBA as LV,
         RAND at 21 and AUTN at 20; te net --wire prints it. RES* is still the eight-octet Milenage RES, not the derived sixteen,
         and the doc says so.'
@@ -263,8 +264,8 @@ domains:
         inside those four octets are carried, not derived from a terminal profile.'
       nas5gs.requested-nssai: 'Encoded: Nssai and S_Nssai in src/nas5g.rs build the element (IEI 2F, one to eight slices,
         each a length and a value) and the registration request carries it. te net --wire shows 2F 02 01 01.'
-      nas5gs.allowed-nssai: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the
-        order is asserted; the NAS octets are not encoded.
+      nas5gs.allowed-nssai: 'Encoded: the allowed NSSAI under identifier 15 in the registration accept, decoded back by a
+        test.'
       nas5gs.pdu-session-establishment: Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order
         and the order is asserted; the NAS octets are not encoded.
     absent:
