@@ -5,11 +5,11 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 | Verdict | Entries | Share of 359 |
 | --- | --- | --- |
 | performed | 124 | 34% |
-| simulated | 28 | 8% |
+| simulated | 29 | 8% |
 | partial | 23 | 6% |
 | decoded | 10 | 3% |
-| absent | 175 | 49% |
-| **do or simulate** | **152** | **42%** |
+| absent | 174 | 48% |
+| **do or simulate** | **153** | **42%** |
 
 `performed` means the emulator executes the equipment side and the bytes are real. `simulated` means it fabricates the counterpart so the card or the host sees the behaviour without a network behind it. The two are added because the question was what it can do or simulate, and they are never added silently: the domain table keeps them apart.
 
@@ -20,7 +20,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 | card-interface | 10 | 0 | 2 | 0 | 0 | 10 of 12 (83%) |
 | cat-toolkit | 31 | 0 | 3 | 0 | 4 | 31 of 38 (82%) |
 | usim-euicc | 37 | 0 | 1 | 10 | 0 | 37 of 48 (77%) |
-| nas-5gs | 0 | 20 | 1 | 0 | 30 | 20 of 51 (39%) |
+| nas-5gs | 0 | 21 | 1 | 0 | 29 | 21 of 51 (41%) |
 | nas-eps-legacy | 0 | 3 | 0 | 0 | 42 | 3 of 45 (7%) |
 | as-radio | 0 | 2 | 0 | 0 | 42 | 2 of 44 (5%) |
 | services | 19 | 0 | 8 | 0 | 17 | 19 of 44 (43%) |
@@ -165,13 +165,14 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 
 ### nas-5gs
 
-20 of 51.
+21 of 51.
 
 **Simulated**
 
 - `nas5gs.plmn-selection` PLMN selection and the automatic attempt order. the modem answers +COPS and +CPOL and keeps a registration state; no NAS registration is sent, because there is no network to send it to.
 - `nas5gs.limited-service` Limited service state after a refusal. the bench can be told to report limited service, and the location status event carries it to the card.
 - `nas5gs.registration-initial` Initial registration request. Encoded and sent: src/nas5g.rs builds the request octets (7E 00 41 79 00, the 5GS registration type, the key set identifier, a null-scheme SUCI) and te net --wire prints them. What is not modelled is the NSSAI and the packing rule for the two type-1 elements, which the doc names.
+- `nas5gs.registration-update` Mobility and periodic registration update. Both kinds encoded: 7E 00 41 72 (mobility) and 73 (periodic), each carrying the last visited TAI at identifier 52 - a type 3 element with no length octet, PLMN packed as the GUTI packs it, three-octet TAC. The accept reuses the granted result and carries no GUTI, and a test asserts the terminal's identity is unchanged afterwards. Driven by te net --update [--periodic]. Not encoded: the TAI list and the NITZ time zone an update can also carry.
 - `nas5gs.registration-area` Registration area and the TAI list. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
 - `nas5gs.5g-guti` 5G-GUTI composition and reuse. Encoded: a 5G-GUTI as a mobile identity with type 010, carrying the PLMN, AMF region, a ten-bit set identifier, a six-bit pointer and the 32-bit 5G-TMSI, eleven octets of value. It appears in the accept as a TLV-E element under 77, so the element is fourteen octets: identifier, two of length, eleven of value. A test asserts that against the 8.2.7 table's Length column, which is how the one-octet length it had been encoded with was found.
 - `nas5gs.registration-reject` Registration reject for subscription and network reasons. Encoded: REGISTRATION REJECT with a 5GMM cause. All thirty-two causes of 9.11.3.2 are named, and te net --slices 9 sends 7E 00 44 3E (cause 62).
@@ -201,7 +202,6 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nas5gs.cag-information-list` Storage and update of the CAG information list
 - `nas5gs.unified-access-control` Unified access control and the access category
 - `nas5gs.reselection-after-reject` Reselection after a tracking area or roaming reject
-- `nas5gs.registration-update` Mobility and periodic registration update
 - `nas5gs.reject-identity` Identity rejects and the implicit deregistration cause
 - `nas5gs.paging-response` Answering a page
 - `nas5gs.cm-idle` Connection management states and their triggers
@@ -504,5 +504,5 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 ## What this says about the crate
 
 * The card side is where the code is. All 12 card interface entries have code, 10 of them outright and 2 with a named gap (T=1 framing exists and the reader will not run it; a supplementary channel opens and the card refuses to read on it). All 48 USIM and eUICC entries have code, 10 of them reading and reporting rather than interpreting. 32 of the 38 toolkit entries have code.
-* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 175 of 359 entries have no home here. The 28 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
+* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 174 of 359 entries have no home here. The 29 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
 * SET UP CALL and SEND SS are the commands deliberately not performed: the crate answers them as a terminal with no call stack and no supplementary service set. SEND SHORT MESSAGE sits between the two: the TPDU builder and +CMGS can send a message, and the proactive command does not.

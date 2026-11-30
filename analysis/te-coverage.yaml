@@ -304,13 +304,16 @@ domains:
         00 59 15 30 0E <14 octets> is cause 21, synch failure, with the parameter that lets the network resynchronise. The
         message is encoded and the AUTS is carried, not computed: AUTS needs the card''s keys, so the resynchronisation entry
         stays absent rather than claiming a value nothing derived.'
+      nas5gs.registration-update: 'Both kinds encoded: 7E 00 41 72 (mobility) and 73 (periodic), each carrying the last visited
+        TAI at identifier 52 - a type 3 element with no length octet, PLMN packed as the GUTI packs it, three-octet TAC. The
+        accept reuses the granted result and carries no GUTI, and a test asserts the terminal''s identity is unchanged afterwards.
+        Driven by te net --update [--periodic]. Not encoded: the TAI list and the NITZ time zone an update can also carry.'
     absent:
     - nas5gs.snpn-selection
     - nas5gs.cag-selection
     - nas5gs.cag-information-list
     - nas5gs.unified-access-control
     - nas5gs.reselection-after-reject
-    - nas5gs.registration-update
     - nas5gs.reject-identity
     - nas5gs.paging-response
     - nas5gs.cm-idle
