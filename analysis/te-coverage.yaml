@@ -271,7 +271,6 @@ domains:
         the PDU address. Packet filter contents are carried, not interpreted.'
       nas5gs.registration-reject: 'Encoded: REGISTRATION REJECT with a 5GMM cause. All thirty-two causes of 9.11.3.2 are named,
         and te net --slices 9 sends 7E 00 44 3E (cause 62).'
-      nas5gs.pdu-session-accept: 'Encoded: the establishment accept, decoded back to the session by a test.'
     absent:
     - nas5gs.snpn-selection
     - nas5gs.cag-selection
