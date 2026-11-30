@@ -278,6 +278,9 @@ domains:
         vector exists in the corpus, so the derivations are pinned by construction.'
       nas5gs.pdu-session-release: 'Encoded both ways: release request 2E 05 02 D1 59 24 with cause 36, release complete 2E
         05 02 D3, driven by te net --release. Releasing a session the network never granted is refused.'
+      nas5gs.identity-request: 'Encoded both ways: request 7E 00 5B 01 with the identity type in the low half octet (001 SUCI,
+        010 5G-S-TMSI, 011 IMEI, 100 IMEISV, 101 MAC), response 7E 00 5C 00 0D <suci> as an LV-E mobile identity. te net --identity
+        drives it, and a test ties the answer to the SUCI the registration already sent.'
     absent:
     - nas5gs.snpn-selection
     - nas5gs.cag-selection
@@ -291,7 +294,6 @@ domains:
     - nas5gs.service-request
     - nas5gs.paging-response
     - nas5gs.cm-idle
-    - nas5gs.identity-request
     - nas5gs.suci
     - nas5gs.authentication-failure
     - nas5gs.resynchronisation
