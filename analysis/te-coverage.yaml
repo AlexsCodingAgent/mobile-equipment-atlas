@@ -324,6 +324,13 @@ domains:
         the parameters to USIM files (EF_5GS3GPPN and neighbours are never written, so the card path is untested), multiple
         stored security contexts for multiple registrations, and the SOR-CMCI, URSP, CAG list, MINT and ProSeP/V2X parameters
         in the annex''s longer lists, which this model does not carry at all.'
+      nas5gs.resynchronisation: 'The whole loop, not just the parameter. AUTS is built as 7E 00 59 15 30 0E followed by six
+        octets of Conc(SQN_MS) (the terminal''s counter under f5*) and eight of MAC-S (f1* over an AMF of all zeros, as 33.102
+        6.3.3 requires). The network un-conceals, verifies MAC-S before using the counter, adopts it and challenges again;
+        te net --resync runs challenge, failure, challenge, and a test asserts that order plus the counter moving past the
+        terminal''s. Anchoring: the 35.208 vector in this corpus publishes MAC-S for an AMF of b9 b9, so it cannot pin the
+        AUTS MAC-S; a test asserts the module does not reproduce it, and 35.208''s resynchronisation vector, absent here,
+        is what would pin the octets.'
     absent:
     - nas5gs.snpn-selection
     - nas5gs.cag-selection
@@ -334,7 +341,6 @@ domains:
     - nas5gs.paging-response
     - nas5gs.cm-idle
     - nas5gs.suci
-    - nas5gs.resynchronisation
     - nas5gs.authentication-cause
     - nas5gs.initial-nas-security-context
     - nas5gs.nas-integrity
