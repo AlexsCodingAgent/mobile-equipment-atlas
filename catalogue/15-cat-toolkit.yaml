@@ -1,0 +1,641 @@
+domain: cat-toolkit
+title: Card Application Toolkit
+order: 15
+summary: >
+  What the card can ask the equipment to do, and what the equipment must do with the answer. The toolkit is the
+  oldest part of the ecosystem that is still load bearing: menus, text, calls, timers, and above all the bearer
+  independent protocol channels a card uses to reach a server with no help from the modem.
+entries:
+  - id: cat.terminal-profile
+    title: TERMINAL PROFILE, the equipment's declaration of what it can do
+    status: mandatory
+    me_role: >
+      Sends a bitmap to the card saying which toolkit facilities it supports: profile download, menu, display,
+      input, tones, calls, short messages, USSD, bearer independent protocol, event driving and the rest. Sent
+      once per card session, after TERMINAL CAPABILITY and before the card may raise anything.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "5.2"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - One bit per facility, so a device that does not support BIP says so rather than accepting a channel it will drop
+      - Service n 72 in the USIM can require a second profile after activation
+    observable:
+      - 80 10 00 00 lgth <bitmap> answered 9000
+      - A card that offers no menus at all, which is the usual consequence of a profile that declares nothing
+    related:
+      - card.terminal-capability
+
+  - id: cat.polling
+    title: Status polling and POLL INTERVAL
+    status: mandatory
+    me_role: >
+      Polls the card for pending commands, at an interval it proposes and the card accepts, modifies or rejects.
+      Between polls the equipment must still honour a poll interval the card negotiated, and must not poll when
+      the card has said POLLING OFF.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.6"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.14"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - Proposed interval in seconds, and whether polling is enabled at all
+      - Whether polling continues while a call or a data session is active
+    observable:
+      - STATUS answered 91 xx when the card has something
+      - Long gaps in a capture that match the negotiated interval, not the device's own loop
+
+  - id: cat.display-text
+    title: DISPLAY TEXT
+    status: standardised
+    me_role: >
+      Shows the text the card asked for, in the priority and for the duration the command gives, and reports
+      back whether the user cleared it, timed out, or went back. High priority text must interrupt what is on
+      screen; normal priority may wait for a free moment.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.1"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - Which screen region the text uses, and whether the card may overwrite an active application
+    observable:
+      - Text on the handset, and a TERMINAL RESPONSE with the "user cleared" or "timeout" result
+
+  - id: cat.get-inkey
+    title: GET INKEY
+    status: standardised
+    me_role: >
+      Asks for a single character, digits only or any character, with an optional help string, and returns the
+      character or the reason there is none.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.2"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - A one character prompt, then a TERMINAL RESPONSE carrying one byte or a "back" result
+    related:
+      - cat.get-input
+
+  - id: cat.get-input
+    title: GET INPUT
+    status: standardised
+    me_role: >
+      Asks for a string, with a minimum and maximum length, an echo policy for masked entry, and a default. The
+      equipment must enforce the length itself rather than letting the card receive a string it cannot parse.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.3"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - Whether the entry is masked, and the alphabet offered to the user
+    observable:
+      - A text entry field, then a TERMINAL RESPONSE with the string and its encoding
+    notes: >
+      A masked GET INPUT is how a card collects a PIN, and a device that logs the response has logged a secret.
+
+  - id: cat.more-time
+    title: MORE TIME
+    status: standardised
+    me_role: >
+      Extends the time a command may take when the card is slow, which keeps a long operation from being
+      abandoned because the equipment's timer expired first.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.4"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - A command that stays on screen past its original duration
+
+  - id: cat.play-tone
+    title: PLAY TONE
+    status: standardised
+    me_role: >
+      Plays a tone, general or specific, for the duration asked, while the card waits. Silence is a valid
+      implementation of the general tone on a device with no buzzer, but the terminal response still has to say
+      what happened.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.5"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - An audible tone, or an immediate terminal response on a device with none
+
+  - id: cat.set-up-menu
+    title: SET UP MENU
+    status: standardised
+    me_role: >
+      Builds the card's menu, with item identifiers, labels and icons, and replaces or removes it when told. The
+      equipment must keep the identifiers stable so that a later SELECT ITEM can name one.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.7"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - Where the menu lives in the device's own UI, and whether items may be nested
+    observable:
+      - A menu entry in the handset that disappears when the card sends an empty menu
+    related:
+      - cat.select-item
+
+  - id: cat.select-item
+    title: SELECT ITEM
+    status: standardised
+    me_role: >
+      Shows a list, collects the chosen identifier and returns it, along with a help indication when the user
+      asked for one rather than making a choice.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.8"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - A list of items, then a TERMINAL RESPONSE carrying the item identifier or a help result
+
+  - id: cat.send-short-message
+    title: SEND SHORT MESSAGE
+    status: standardised
+    me_role: >
+      Sends a short message the card composed, to the destination the card named or to one the user chooses, and
+      reports the network's answer. The card may also ask for a packing it prefers.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.9"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - Whether the equipment may add its own service centre address
+    observable:
+      - An SMS on the network that the user never typed
+    related:
+      - services.sms-submit
+
+  - id: cat.set-up-call
+    title: SET UP CALL
+    status: standardised
+    me_role: >
+      Places a call, with a confirmation phase the user can refuse, and reports whether the call connected, was
+      rejected by the user, or failed. The card supplies the number; the equipment decides whether it is allowed
+      to dial it.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.12"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - A dial dialogue the user did not start, then a call in progress
+      - A terminal response saying the user rejected it, which is the common outcome for unknown numbers
+
+  - id: cat.refresh
+    title: REFRESH
+    status: mandatory
+    me_role: >
+      Restarts the parts of the card the card asked to be restarted: the whole card, a file, an application, or
+      a session. The equipment must re-initiate the card session afterwards, which means TERMINAL CAPABILITY and
+      TERMINAL PROFILE again, and must reselect what it had selected.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.13"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - Which refresh qualifier the device supports, and whether it can refresh without a full modem restart
+    observable:
+      - A REFRESH proative command, then a new ATR and a new profile download
+      - The USIM application identifier unchanged before and after
+    notes: >
+      The most common defect in a terminal implementation is treating REFRESH as a hint. It is an instruction,
+      and the card will keep asking until the session is actually restarted.
+
+  - id: cat.provide-local-information
+    title: PROVIDE LOCAL INFORMATION
+    status: mandatory
+    me_role: >
+      Answers questions about where the equipment is and what it is: location information with a mobile country
+      code, network measurement results, date and time with a time zone, language, access technology, battery
+      state, and the international mobile equipment identity.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.15"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - Which location it reports when the modem has no registration, and whether it may answer with an unknown value
+      - Whether it reports measurement results at all when it has no radio
+    observable:
+      - A terminal response with the location information object and the access technology
+      - An equipment that claims normal service with no network behind it, which is a lie a card can act on
+    related:
+      - cat.location-status-event
+
+  - id: cat.set-up-event-list
+    title: SET UP EVENT LIST
+    status: standardised
+    me_role: >
+      Receives the list of events the card wants told about, and thereafter reports only those, as EVENT DOWNLOAD
+      envelopes. An empty list means the card wants nothing.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.16"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - A SET UP EVENT LIST proactive command, then ENVELOPE commands carrying only the subscribed events
+    notes: >
+      The list is sent by the card, never by the equipment. A terminal that reports every event regardless is
+      telling the card more than it asked for, which is usually harmless and occasionally a privacy problem.
+
+  - id: cat.perform-card-apdu
+    title: PERFORM CARD APDU
+    status: optional
+    me_role: >
+      Sends an application protocol data unit to a card other than the one that asked, through a reader the
+      equipment controls, and returns the answer. This is how one application reaches another, and how a card
+      reaches an identity module in a second slot.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.17"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - Which readers the device exposes, and whether it permits arbitrary APDUs across them
+    observable:
+      - An APDU on a second card that the first card composed
+
+  - id: cat.power-off-card
+    title: POWER OFF CARD and POWER ON CARD
+    status: optional
+    me_role: >
+      Removes and restores power to a card the equipment is not otherwise using, so that the device can save
+      the current a dormant second card would draw.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.18"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - The card's power state, and an ATR when it comes back
+
+  - id: cat.get-reader-status
+    title: GET READER STATUS
+    status: optional
+    me_role: >
+      Reports whether the readers the equipment has are idle, busy, or unavailable, so the card can choose a
+      reader before sending an APDU to it.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.20"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - A terminal response listing readers and their states
+
+  - id: cat.timer-management
+    title: TIMER MANAGEMENT
+    status: standardised
+    me_role: >
+      Starts, stops and reads timers the card owns, with an identifier and a value in seconds or minutes. When a
+      timer expires the equipment tells the card, if the card subscribed to the timer event.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.21"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - Timer resolution and the maximum duration the device supports
+    observable:
+      - A timer expiry envelope after the interval the card asked for
+    related:
+      - cat.timer-expiration-event
+
+  - id: cat.idle-mode-text
+    title: SET UP IDLE MODE TEXT
+    status: standardised
+    me_role: >
+      Puts the card's text on the idle screen, which is the operator name fallback on a device with no network.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.22"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - Text on the standby screen that comes from the card and not from the network
+
+  - id: cat.run-at-command
+    title: RUN AT COMMAND
+    status: optional
+    me_role: >
+      Runs an attention command the card supplies and returns its result, which lets a card inspect or change
+      modem behaviour. A device that does not declare it in the terminal profile must refuse the command rather
+      than execute it silently.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.23"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - Whether the modem's AT surface is exposed at all, and which commands are permitted
+    observable:
+      - An AT command on the modem's own interface that the user did not send
+    notes: >
+      This is a privilege boundary disguised as a toolkit command. A card that can run AT commands can change
+      radio state, and the terminal profile bit is the only thing that says whether it may.
+
+  - id: cat.send-dtmf
+    title: SEND DTMF
+    status: standardised
+    me_role: >
+      Sends dual tone digits on an established call, which is how a card drives an interactive voice response
+      system.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.24"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - DTMF tones on the uplink of a live call
+
+  - id: cat.language-notification
+    title: LANGUAGE NOTIFICATION
+    status: standardised
+    me_role: >
+      Tells the card which language the user selected, so the card can send its own text in that language.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.25"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - A language selection event and a terminal response naming the language
+
+  - id: cat.launch-browser
+    title: LAUNCH BROWSER
+    status: standardised
+    me_role: >
+      Opens a uniform resource locator in the device's browser, with a bearer the card may choose, which is how
+      a menu item becomes a web page without the card running a channel itself.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.26"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - A browser opening on a device the user did not touch, and a browser termination event afterwards
+
+  - id: cat.open-channel
+    title: OPEN CHANNEL, the bearer independent protocol
+    status: standardised
+    me_role: >
+      Opens a data channel for the card: the equipment provides the socket, the card provides the address, port
+      and protocol. The device must resolve a name, choose the bearer, and report the buffer sizes the card may
+      rely on.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.27"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - Which bearers are offered, and whether packet data over the modem's own context is one of them
+      - The buffer sizes advertised, which bound the card's own framing
+    observable:
+      - A channel opened to an address, and a socket in the device's own connection table
+      - A card that names a host name instead of an address, which requires the device to resolve it
+    related:
+      - cat.send-data
+      - cat.receive-data
+      - cat.close-channel
+
+  - id: cat.close-channel
+    title: CLOSE CHANNEL
+    status: standardised
+    me_role: >
+      Closes a channel the card names, and frees the socket the equipment was holding for it. A device must close
+      the channel when the card asks even if the socket is still busy.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.28"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - A channel number that stops appearing in later commands
+
+  - id: cat.receive-data
+    title: RECEIVE DATA
+    status: standardised
+    me_role: >
+      Delivers bytes from the network to the card, up to the requested length, and tells the card how much
+      remains. The card then knows whether to ask again.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.29"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - Whether the equipment buffers a whole response or streams it in the sizes the card asks for
+    observable:
+      - Chunked terminal responses where each carries the remaining byte count
+
+  - id: cat.send-data
+    title: SEND DATA
+    status: standardised
+    me_role: >
+      Sends bytes the card supplies to the other end of an open channel, in order, and reports how many were
+      accepted. A partial send is a real answer and the card will retry the remainder.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.30"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - Uplink bytes on the socket that exactly match the card's payload
+      - A terminal response with the number of bytes actually sent
+
+  - id: cat.get-channel-status
+    title: GET CHANNEL STATUS
+    status: standardised
+    me_role: >
+      Reports the state of a channel: open or closed, how many bytes are waiting, and whether the link is still
+      there. This is how a card polls a channel without asking for data.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.31"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - A channel status object with the remaining byte count
+
+  - id: cat.service-search
+    title: SERVICE SEARCH and DECLARE SERVICE
+    status: optional
+    me_role: >
+      Lets the card find and declare services offered by other cards or by the device itself, which is how a
+      toolkit takes advantage of an application that is not in its own card.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.32"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "6.6.34"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - A service table in the terminal response, and a declared service visible to another card
+
+  - id: cat.mt-call-event
+    title: MT call event
+    status: standardised
+    me_role: >
+      Tells the card that a call is arriving, before the equipment presents it, so the card can decide whether
+      to accept, reject or replace it with its own handling.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "7.5.1"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - An envelope carrying the calling number before the phone rings
+    related:
+      - cat.set-up-event-list
+
+  - id: cat.call-connected-event
+    title: Call connected and call disconnected events
+    status: standardised
+    me_role: >
+      Reports the transitions of a call the card asked about, including the cause when a call fails, so the card
+      can log or react without polling the device.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "7.5.2"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "7.5.3"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - Two envelopes around a call, one at answer and one at release
+
+  - id: cat.location-status-event
+    title: Location status event
+    status: standardised
+    me_role: >
+      Tells the card where the device is and what the service state is, which is the event an applet waits for
+      before it tries to reach a server. The equipment supplies the mobile country code, the location area or
+      tracking area, the cell identity and the access technology.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "7.5.4"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    config:
+      - Whether the equipment reads the last known location from the card or reports only what the modem has
+      - What it says when there is no registration at all
+    observable:
+      - An envelope with the location information object, a service state byte and the technology
+      - An applet that opens a channel moments later, which is the whole point of the event
+    related:
+      - cat.provide-local-information
+
+  - id: cat.data-available-event
+    title: Data available event
+    status: standardised
+    me_role: >
+      Tells the card that bytes have arrived on a channel, with the channel number and the count, so the card can
+      issue RECEIVE DATA. Sent when the card has not asked to be told about channel status instead.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "7.5.10"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - An envelope with the channel number and the byte count, followed by RECEIVE DATA
+    notes: >
+      A data available event for a channel that is not open, or for a channel with nothing waiting, is an event
+      about nothing: the card is entitled to accept it and do nothing.
+
+  - id: cat.channel-status-event
+    title: Channel status event
+    status: standardised
+    me_role: >
+      Reports that a channel changed state: closed by the far end, or with data waiting. It is the alternative to
+      the data available event and the card chooses which it wants.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "7.5.11"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - An envelope naming the channel and its new state
+
+  - id: cat.access-technology-event
+    title: Access technology change event
+    status: standardised
+    me_role: >
+      Reports that the radio access technology changed, which a card uses to decide whether a channel it wants
+      is worth opening.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "7.5.12"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - An envelope with the new technology after a reselection
+
+  - id: cat.timer-expiration-event
+    title: Timer expiration event
+    status: standardised
+    me_role: >
+      Reports that a timer the card started has expired, naming the timer and its value, which is how a card
+      runs something on a schedule without polling.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "7.5.5"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - An envelope roughly one timer duration after the TIMER MANAGEMENT that started it
+    related:
+      - cat.timer-management
+
+  - id: cat.user-activity-event
+    title: User activity event
+    status: standardised
+    me_role: >
+      Reports that the user did something, so an idle screen application knows when to redraw or when to stop
+      asking for attention.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "7.5.5"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - An envelope after a key press
+    notes: >
+      This clause number is shared with the timer event in the table of contents of the release read here, so the
+      entry cites the clause the document contains and the reader should check which event the running text
+      defines.
+
+  - id: cat.browser-termination-event
+    title: Browser termination event
+    status: standardised
+    me_role: >
+      Reports that the browser the card launched has closed, with a cause, so the card can return its user to
+      where they were.
+    specs:
+      - spec: ETSI TS 102 223
+        version: 18.3.0
+        clause: "7.5.9"
+        source: gsma-specs/etsi/ETSI-TS-102-223-v18.3.0.txt
+    observable:
+      - An envelope after the browser closes, with a cause code

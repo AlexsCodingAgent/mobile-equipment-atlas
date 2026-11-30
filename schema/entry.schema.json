@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AlexsCodingAgent/mobile-equipment-atlas/schema/entry.schema.json",
+  "title": "Catalogue file",
+  "description": "One domain of mobile equipment behaviour, with a citation for every entry.",
+  "type": "object",
+  "required": [
+    "domain",
+    "title",
+    "summary",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "domain": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$",
+      "description": "Slug, unique across the catalogue."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20
+    },
+    "order": {
+      "type": "integer",
+      "description": "Position in the index; ties are broken by domain slug."
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "me_role",
+        "status",
+        "specs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$",
+          "description": "Dotted identifier, unique across the whole catalogue, e.g. nas5gs.registration-initial."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3
+        },
+        "me_role": {
+          "type": "string",
+          "minLength": 20,
+          "description": "What the equipment does, in the active voice."
+        },
+        "status": {
+          "enum": [
+            "standardised",
+            "optional",
+            "mandatory",
+            "deprecated",
+            "regional",
+            "study"
+          ]
+        },
+        "specs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/spec"
+          }
+        },
+        "config": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 3
+          },
+          "description": "Settings, files, timers or policies that decide how the equipment does it."
+        },
+        "observable": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 3
+          },
+          "description": "What a log, capture or card trace shows when this happens."
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ids of entries that this one depends on or is confused with."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Caveats, version differences, or the thing that is usually got wrong."
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": [
+        "spec",
+        "version",
+        "clause",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "spec": {
+          "type": "string",
+          "minLength": 3,
+          "description": "For example '3GPP TS 24.501' or 'ETSI TS 102 221'."
+        },
+        "version": {
+          "type": "string",
+          "description": "Version of the document the clause was read in."
+        },
+        "clause": {
+          "type": "string",
+          "pattern": "^[0-9A-Za-z][0-9A-Za-z.\\-]*$",
+          "description": "Clause number, for example '5.5.1' or 'AnnexC.3'."
+        },
+        "source": {
+          "type": "string",
+          "description": "Path to the text the clause was read from, relative to the home directory."
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
