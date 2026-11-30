@@ -2,7 +2,7 @@
 
 What the equipment does in the 5G mobility and session management protocols after the radio connection exists: how it picks a network, registers, authenticates, establishes NAS security, exchanges identity, keeps its tracking areas, requests and keeps PDU sessions, receives policy, and survives the reject causes and power saving modes that decide whether it is reachable at all.
 
-50 entries. Generated from `catalogue/30-nas-5gs.yaml`; edit that file, not this page.
+51 entries. Generated from `catalogue/30-nas-5gs.yaml`; edit that file, not this page.
 
 ## Contents
 
@@ -18,6 +18,7 @@ What the equipment does in the 5G mobility and session management protocols afte
 - [Registration area and the TAI list](#registration-area-and-the-tai-list)
 - [5G-GUTI composition and reuse](#5g-guti-composition-and-reuse)
 - [Registration reject for subscription and network reasons](#registration-reject-for-subscription-and-network-reasons)
+- [Configuration update command and its complete](#configuration-update-command-and-its-complete)
 - [Identity rejects and the implicit deregistration cause](#identity-rejects-and-the-implicit-deregistration-cause)
 - [Equipment initiated deregistration](#equipment-initiated-deregistration)
 - [Network initiated deregistration](#network-initiated-deregistration)
@@ -338,6 +339,31 @@ Reads the 5GMM cause in the registration reject and acts on it: marks the PLMN f
 See also `nas5gs.reselection-after-reject`, `nas5gs.limited-service`.
 
 > Cause #27, N1 mode not allowed, is the awkward one: the radio looks perfect, the registration is refused, and the device must fall back rather than stay. A handset that keeps retrying in N1 mode against cause #27 is burning battery to no purpose.
+
+### Configuration update command and its complete
+
+`nas5gs.configuration-update` · mandatory
+
+Reads a configuration update command from the network, applies the new 5G-GUTI, allowed NSSAI, TAI list or service area list it carries, and answers with a configuration update complete when the acknowledgement bit of the configuration update indication asks for one. A terminal that ignores the registration-requested bit keeps using a configuration the network has already replaced.
+
+**Specification**
+
+- 3GPP TS 24.501 vk10, clause 8.2.19
+
+**Decided by**
+
+- The stored 5G-GUTI, allowed NSSAI, TAI list and service area list, each of which this command can replace
+- The acknowledgement bit, which decides whether the terminal answers at all
+
+**Visible as**
+
+- A new 5G-GUTI in the next registration request or service request
+- A configuration update complete within the network's timer when the ACK bit is set
+- No complete when the command carried no indication asking for one
+
+See also `nas5gs.registration-area`, `nas5gs.5g-guti`.
+
+> The indication is a type 1 element: the half-octet identifier 1101 above two spare zero bits, then the registration-requested bit and the acknowledgement bit. D1 means acknowledge without re-registering and D2 means re-register without acknowledging, and a terminal that reads the two bits as one flag will either stay on a configuration it was told to leave or answer when nobody asked.
 
 ### Identity rejects and the implicit deregistration cause
 

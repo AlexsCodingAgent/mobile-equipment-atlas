@@ -22,6 +22,12 @@ ETSI = re.compile(r"ETSI-(?P<kind>TS|TR|EN)-(?P<number>[\d-]+?)-v(?P<version>[\d
 GSMA = re.compile(r"(?P<spec>SGP\.\d+(?:-\d+)?|TS\.\d+)-v(?P<version>[\d.]+)\.txt$")
 THREE_GPP = re.compile(r"^(?P<number>\d{5})-(?P<version>[a-z]\d{2})\.txt$")
 DOCX_TWIN = re.compile(r"^(?P<number>\d{5})-(?P<version>[a-z]\d{2})_")
+# A sectioned part of a 3GPP document, e.g. 24501-k10_4_Main-Body_s06_s08.txt. The parts are separate files
+# holding separate clauses, so a clause that lives in a part can only be cited against that part.
+PART = re.compile(
+    r"^(?P<number>\d{5})-(?P<version>[a-z]\d{2})_(?:(?P<index>\d+)_)?"
+    r"(?P<kind>[A-Za-z0-9-]+?)(?:_(?P<span>[A-Za-z0-9_]+))?\.txt$"
+)
 
 
 VERSION_PATTERNS = (
@@ -66,9 +72,28 @@ def describe(path: Path) -> dict | None:
         digits = match.group("number")
         spec = f"3GPP TS {digits[:2]}.{digits[2:]}"
         version = match.group("version")
+    elif match := PART.search(name):
+        # A sectioned part. It is listed because a clause that only exists in this part can only be cited against
+        # this part, and the validator checks the clause heading in the file the citation names. The version comes
+        # from the part's own cover when it has one, and otherwise from the whole document it belongs to, since a
+        # part carries the same version as its document and only the cover file states it.
+        family = "3gpp"
+        digits = match.group("number")
+        spec = f"3GPP TS {digits[:2]}.{digits[2:]}"
+        version = match.group("version")
+        whole = path.with_name(f"{digits}-{version}.txt")
+        cover_version = version_from_cover(path) or version_from_cover(whole)
+        return {
+            "path": str(path.relative_to(Path.home())),
+            "spec": spec,
+            "version": cover_version or version,
+            "file_version": version,
+            "family": family,
+            "part": f"{match.group('kind')}_{match.group('span')}",
+            "document": f"{digits}-{version}",
+            "bytes": path.stat().st_size,
+        }
     elif match := DOCX_TWIN.search(name):
-        # Sectioned parts of one 3GPP document; the whole document is in the unsectioned twin, so a part is
-        # not listed separately: two entries for one specification invite citing the wrong one.
         return None
     else:
         return None

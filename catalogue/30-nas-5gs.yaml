@@ -323,6 +323,34 @@ entries:
       the device must fall back rather than stay. A handset that keeps retrying in N1 mode against cause #27 is
       burning battery to no purpose.
 
+  - id: nas5gs.configuration-update
+    title: Configuration update command and its complete
+    status: mandatory
+    me_role: >
+      Reads a configuration update command from the network, applies the new 5G-GUTI, allowed NSSAI, TAI list or
+      service area list it carries, and answers with a configuration update complete when the acknowledgement bit of
+      the configuration update indication asks for one. A terminal that ignores the registration-requested bit keeps
+      using a configuration the network has already replaced.
+    specs:
+      - spec: 3GPP TS 24.501
+        version: k10
+        clause: "8.2.19"
+        source: gsma-specs/3gpp/docs/24501-k10_4_Main-Body_s06_s08.txt
+    config:
+      - The stored 5G-GUTI, allowed NSSAI, TAI list and service area list, each of which this command can replace
+      - The acknowledgement bit, which decides whether the terminal answers at all
+    observable:
+      - A new 5G-GUTI in the next registration request or service request
+      - A configuration update complete within the network's timer when the ACK bit is set
+      - No complete when the command carried no indication asking for one
+    related:
+      - nas5gs.registration-area
+      - nas5gs.5g-guti
+    notes: >
+      The indication is a type 1 element: the half-octet identifier 1101 above two spare zero bits, then the
+      registration-requested bit and the acknowledgement bit. D1 means acknowledge without re-registering and D2 means
+      re-register without acknowledging, and a terminal that reads the two bits as one flag will either stay on a
+      configuration it was told to leave or answer when nobody asked.
   - id: nas5gs.reject-identity
     title: Identity rejects and the implicit deregistration cause
     status: mandatory

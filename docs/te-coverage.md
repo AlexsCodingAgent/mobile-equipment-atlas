@@ -4,12 +4,12 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 
 | Verdict | Entries | Share of 359 |
 | --- | --- | --- |
-| performed | 124 | 35% |
-| simulated | 24 | 7% |
+| performed | 124 | 34% |
+| simulated | 25 | 7% |
 | partial | 22 | 6% |
 | decoded | 10 | 3% |
 | absent | 179 | 50% |
-| **do or simulate** | **148** | **41%** |
+| **do or simulate** | **149** | **41%** |
 
 `performed` means the emulator executes the equipment side and the bytes are real. `simulated` means it fabricates the counterpart so the card or the host sees the behaviour without a network behind it. The two are added because the question was what it can do or simulate, and they are never added silently: the domain table keeps them apart.
 
@@ -20,7 +20,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 | card-interface | 10 | 0 | 2 | 0 | 0 | 10 of 12 (83%) |
 | cat-toolkit | 31 | 0 | 3 | 0 | 4 | 31 of 38 (82%) |
 | usim-euicc | 37 | 0 | 1 | 10 | 0 | 37 of 48 (77%) |
-| nas-5gs | 0 | 16 | 0 | 0 | 34 | 16 of 50 (32%) |
+| nas-5gs | 0 | 17 | 0 | 0 | 34 | 17 of 51 (33%) |
 | nas-eps-legacy | 0 | 3 | 0 | 0 | 42 | 3 of 45 (7%) |
 | as-radio | 0 | 2 | 0 | 0 | 42 | 2 of 44 (5%) |
 | services | 19 | 0 | 8 | 0 | 17 | 19 of 44 (43%) |
@@ -165,7 +165,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 
 ### nas-5gs
 
-16 of 50.
+17 of 51.
 
 **Simulated**
 
@@ -175,6 +175,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nas5gs.registration-area` Registration area and the TAI list. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
 - `nas5gs.5g-guti` 5G-GUTI composition and reuse. Encoded: a 5G-GUTI as a mobile identity with type 010, carrying the PLMN, AMF region, a ten-bit set identifier, a six-bit pointer and the 32-bit 5G-TMSI, eleven octets of value. It appears in the accept as a TLV-E element under 77, so the element is fourteen octets: identifier, two of length, eleven of value. A test asserts that against the 8.2.7 table's Length column, which is how the one-octet length it had been encoded with was found.
 - `nas5gs.registration-reject` Registration reject for subscription and network reasons. Encoded: REGISTRATION REJECT with a 5GMM cause. All thirty-two causes of 9.11.3.2 are named, and te net --slices 9 sends 7E 00 44 3E (cause 62).
+- `nas5gs.configuration-update` Configuration update command and its complete. Both directions encoded: command 7E 00 54 D1 77 00 0B <new guti> 15 02 01 01, complete 7E 00 55. The indication is read as the type 1 element it is (1101, two spare bits, registration-requested, acknowledgement). Driven by te net --config-update; the registration reports the new GUTI afterwards. TAI list, service area list and network name are not encoded.
 - `nas5gs.service-request` Service request and the PDU session list. Both directions: request 7E 00 4C <key set|type> 00 07 <5G-S-TMSI>; accept 7E 00 4E 50 02 <bitmap>; reject 7E 00 4D <cause>. The identity is decoded out of the registration accept rather than copied. Service types are the grid's zero-based values (0 signalling, 1 data). T3346 and the EAP message in the reject are not encoded.
 - `nas5gs.identity-request` Identity request and the identity response. Encoded both ways: request 7E 00 5B 01 with the identity type in the low half octet (001 SUCI, 010 5G-S-TMSI, 011 IMEI, 100 IMEISV, 101 MAC), response 7E 00 5C 00 0D <suci> as an LV-E mobile identity. te net --identity drives it, and a test ties the answer to the SUCI the registration already sent.
 - `nas5gs.authentication-request` Authentication request and the 5G AKA challenge. Encoded: AuthenticationRequest in src/nas5g.rs builds 7E 00 56 with ngKSI, ABBA as LV, RAND at 21 and AUTN at 20; te net --wire prints it. RES* is still the eight-octet Milenage RES, not the derived sixteen, and the doc says so.
@@ -500,5 +501,5 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 ## What this says about the crate
 
 * The card side is where the code is. All 12 card interface entries have code, 10 of them outright and 2 with a named gap (T=1 framing exists and the reader will not run it; a supplementary channel opens and the card refuses to read on it). All 48 USIM and eUICC entries have code, 10 of them reading and reporting rather than interpreting. 32 of the 38 toolkit entries have code.
-* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 179 of 359 entries have no home here. The 24 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
+* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 179 of 359 entries have no home here. The 25 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
 * SET UP CALL and SEND SS are the commands deliberately not performed: the crate answers them as a terminal with no call stack and no supplementary service set. SEND SHORT MESSAGE sits between the two: the TPDU builder and +CMGS can send a message, and the proactive command does not.

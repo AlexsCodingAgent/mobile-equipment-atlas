@@ -40,7 +40,7 @@ pages follow. A hand-written page beside a generated one is a page that goes sta
 
 ## What is in it, and what is not
 
-Nine domains, 359 entries, 484 citations, every one of them found as a heading in the file it names:
+Nine domains, 360 entries, 485 citations, every one of them found as a heading in the file it names:
 
     card-interface       12    ETSI TS 102 221
     cat-toolkit          38    ETSI TS 102 223

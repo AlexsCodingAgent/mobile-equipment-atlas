@@ -21,8 +21,8 @@ the corpus: the inventory in `sources/specs.yaml` is the wider list.
 | 3GPP TS 23.040 | k00 | 10 |
 | 3GPP TS 23.502 | k30 | 10 |
 | 3GPP TS 24.080 | j40 | 10 |
+| 3GPP TS 24.501 | k10 | 10 |
 | 3GPP TS 23.041 | k00 | 9 |
-| 3GPP TS 24.501 | k10 | 9 |
 | GSMA SGP.22 | 2.7 | 9 |
 | 3GPP TS 27.005 | j00 | 8 |
 | 3GPP TS 38.321 | 19.4.0 | 8 |

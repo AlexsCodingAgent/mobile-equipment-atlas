@@ -285,6 +285,10 @@ domains:
       nas5gs.service-request: 'Both directions: request 7E 00 4C <key set|type> 00 07 <5G-S-TMSI>; accept 7E 00 4E 50 02 <bitmap>;
         reject 7E 00 4D <cause>. The identity is decoded out of the registration accept rather than copied. Service types
         are the grid''s zero-based values (0 signalling, 1 data). T3346 and the EAP message in the reject are not encoded.'
+      nas5gs.configuration-update: 'Both directions encoded: command 7E 00 54 D1 77 00 0B <new guti> 15 02 01 01, complete
+        7E 00 55. The indication is read as the type 1 element it is (1101, two spare bits, registration-requested, acknowledgement).
+        Driven by te net --config-update; the registration reports the new GUTI afterwards. TAI list, service area list and
+        network name are not encoded.'
     absent:
     - nas5gs.snpn-selection
     - nas5gs.cag-selection
