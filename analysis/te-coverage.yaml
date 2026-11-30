@@ -336,13 +336,22 @@ domains:
         terminal''s. Anchoring: the 35.208 vector in this corpus publishes MAC-S for an AMF of b9 b9, so it cannot pin the
         AUTS MAC-S; a test asserts the module does not reproduce it, and 35.208''s resynchronisation vector, absent here,
         is what would pin the octets.'
+      nas5gs.reject-identity: 'The causes 5.5.1.2.5 distinguishes, each with its own state. 3, 6 and 7 make the USIM invalid
+        for 5GS services until the terminal is switched off (a flag, not a forbidden PLMN: another cell does not recover it)
+        and delete the equivalent PLMN list; 11 stores the PLMN; 12 stores the tracking area for regional provision, 13 and
+        15 for roaming; 22 leaves the terminal in the cell, resets the attempt counter and starts T3346; 27 disables N1 mode
+        for the access; 31 also enables E-UTRA; 62 aborts and marks the update 5U2. The network sends the reject and the terminal
+        applies it in the same call, every action recorded against its clause, and te net --reject <cause> prints the resulting
+        state. Limits stated: T3346 takes only the value the message carries and records none otherwise, because the random
+        range is in a timer table this corpus does not hold; invalid-until-switch-off is cleared by the caller''s power cycle;
+        and 10 is recorded as not applicable over 3GPP access rather than implemented as a GUTI deletion, since the clause
+        scopes it to a 5G-RG on wireline access whose action is to abort.'
     absent:
     - nas5gs.snpn-selection
     - nas5gs.cag-selection
     - nas5gs.cag-information-list
     - nas5gs.unified-access-control
     - nas5gs.reselection-after-reject
-    - nas5gs.reject-identity
     - nas5gs.paging-response
     - nas5gs.cm-idle
     - nas5gs.suci
