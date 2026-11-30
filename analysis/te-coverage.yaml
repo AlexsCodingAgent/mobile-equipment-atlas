@@ -272,10 +272,10 @@ domains:
         with the clause''s exclusivity rules enforced at encode time.'
       nas5gs.registration-reject: 'Encoded: REGISTRATION REJECT with a 5GMM cause. All thirty-two causes of 9.11.3.2 are named,
         and te net --slices 9 sends 7E 00 44 3E (cause 62).'
-      nas5gs.key-hierarchy: 'Derived: K_AUSF from CK||IK, the serving network name and SQN xor AK, then K_SEAF and K_AMF,
-        per 33.501 Annex A, with SHA-256 and HMAC written in-tree. te net --wire prints all three. The AS keys below K_AMF
-        (K_gNB, NH, K_NG-RAN*) are not derived, and no KDF test vector exists in the corpus, so the derivation is pinned by
-        construction.'
+      nas5gs.key-hierarchy: 'Derived in full: K_AUSF, K_SEAF, K_AMF (33.501 Annex A.2, A.6, A.7) and then K_gNB (A.9), the
+        first NH (A.10) and the algorithm keys for NAS and RRC (A.8), with SHA-256 and HMAC written in-tree. K_NG-RAN* is
+        not implemented. Nothing uses the AS keys: there is no RRC, no user-plane PDU and no integrity protection computed,
+        and the doc says so.'
       nas5gs.pdu-session-release: 'Encoded both ways: release request 2E 05 02 D1 59 24 with cause 36, release complete 2E
         05 02 D3, driven by te net --release. Releasing a session the network never granted is refused.'
     absent:
