@@ -73,17 +73,18 @@ domains:
     - cat.channel-status-event
     - cat.timer-expiration-event
     - cat.user-activity-event
+    - cat.set-up-call
+    - cat.send-dtmf
     partial:
-      cat.send-short-message: the TPDU builder (src/sms_delivery.rs) and +CMGS exist, so a message can be sent; the proactive
-        command itself is answered without sending one, which is what INTERPRETED_NOT_PERFORMED records.
+      cat.send-short-message: The TPDU builder and +CMGS send a message, and with --network attached the proactive command
+        reaches a network that checks the message type before accepting it. Without the flag the terminal answers without
+        sending.
       cat.access-technology-event: the technology is reported from the session, but there is no radio to change it, so the
         event can only fire when the bench is told to.
       cat.get-reader-status: the engine has the handler and a reader-status event, and the CLI wires no second reader to report
         on.
     absent:
-    - cat.set-up-call
     - cat.idle-mode-text
-    - cat.send-dtmf
     - cat.language-notification
     - cat.launch-browser
     - cat.browser-termination-event
