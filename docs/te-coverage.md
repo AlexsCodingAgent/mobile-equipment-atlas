@@ -171,7 +171,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 
 - `nas5gs.plmn-selection` PLMN selection and the automatic attempt order. the modem answers +COPS and +CPOL and keeps a registration state; no NAS registration is sent, because there is no network to send it to.
 - `nas5gs.limited-service` Limited service state after a refusal. the bench can be told to report limited service, and the location status event carries it to the card.
-- `nas5gs.registration-initial` Initial registration request. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
+- `nas5gs.registration-initial` Initial registration request. Encoded and sent: src/nas5g.rs builds the request octets (7E 00 41 79 00, the 5GS registration type, the key set identifier, a null-scheme SUCI) and te net --wire prints them. What is not modelled is the NSSAI and the packing rule for the two type-1 elements, which the doc names.
 - `nas5gs.registration-area` Registration area and the TAI list. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
 - `nas5gs.5g-guti` 5G-GUTI composition and reuse. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
 - `nas5gs.authentication-request` Authentication request and the 5G AKA challenge. Simulated by the network model in tuddenham_TE src/network.rs. The step runs in order and the order is asserted; the NAS octets are not encoded.
