@@ -5,11 +5,11 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 | Verdict | Entries | Share of 359 |
 | --- | --- | --- |
 | performed | 124 | 34% |
-| simulated | 29 | 8% |
+| simulated | 30 | 8% |
 | partial | 26 | 7% |
 | decoded | 10 | 3% |
-| absent | 171 | 48% |
-| **do or simulate** | **153** | **42%** |
+| absent | 170 | 47% |
+| **do or simulate** | **154** | **43%** |
 
 `performed` means the emulator executes the equipment side and the bytes are real. `simulated` means it fabricates the counterpart so the card or the host sees the behaviour without a network behind it. The two are added because the question was what it can do or simulate, and they are never added silently: the domain table keeps them apart.
 
@@ -20,7 +20,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 | card-interface | 10 | 0 | 2 | 0 | 0 | 10 of 12 (83%) |
 | cat-toolkit | 31 | 0 | 3 | 0 | 4 | 31 of 38 (82%) |
 | usim-euicc | 37 | 0 | 1 | 10 | 0 | 37 of 48 (77%) |
-| nas-5gs | 0 | 21 | 4 | 0 | 26 | 21 of 51 (41%) |
+| nas-5gs | 0 | 22 | 4 | 0 | 25 | 22 of 51 (43%) |
 | nas-eps-legacy | 0 | 3 | 0 | 0 | 42 | 3 of 45 (7%) |
 | as-radio | 0 | 2 | 0 | 0 | 42 | 2 of 44 (5%) |
 | services | 19 | 0 | 8 | 0 | 17 | 19 of 44 (43%) |
@@ -165,7 +165,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 
 ### nas-5gs
 
-21 of 51.
+22 of 51.
 
 **Simulated**
 
@@ -190,6 +190,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nas5gs.allowed-nssai` Allowed NSSAI and the rejected slices. Encoded: the allowed NSSAI under identifier 15 in the registration accept, decoded back by a test.
 - `nas5gs.pdu-session-establishment` PDU session establishment. Encoded both ways: request 2E 05 01 C1 01 01 11; accept 2E 05 01 C2 11 with a default QoS rule, Session-AMBR and the PDU address. Packet filter components are encoded from the clause's identifiers (01 match-all, 10/11 IPv4, 30 protocol, 40/41 local port and range, 50/51 remote, 60 SPI, 70 TOS, 80 flow label, 87 Ethertype) with the clause's exclusivity rules enforced at encode time.
 - `nas5gs.pdu-session-release` PDU session release. Encoded both ways: release request 2E 05 02 D1 59 24 with cause 36, release complete 2E 05 02 D3, driven by te net --release. Releasing a session the network never granted is refused.
+- `nas5gs.nas-context-storage` What survives a power cycle. src/nas_context.rs models Annex C.1 as the annex is written: every parameter the model carries is attributed to its storage place by the annex's own words (USIM if present, equipment memory with the SUPI, equipment memory optional), the six USIM-side parameters and the two NSSAIs that can be stored here are the state the model actually holds, and te net --context prints them as key=value lines with the restore verdict. The verdict implements the one rule the annex states: K_AUSF present with no SOR counter and no UE parameter update counter is reported as KausfWithoutCounters rather than deleting the key, because the clause says may and both choices comply. The store is round-tripped in a test and a missing line is refused rather than defaulted. Not implemented: writing the parameters to USIM files (EF_5GS3GPPN and neighbours are never written, so the card path is untested), multiple stored security contexts for multiple registrations, and the SOR-CMCI, URSP, CAG list, MINT and ProSeP/V2X parameters in the annex's longer lists, which this model does not carry at all.
 
 **Partial**
 
@@ -220,7 +221,6 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 - `nas5gs.nssai-inclusion-mode` NSSAI inclusion mode in the access stratum
 - `nas5gs.ue-policy-delivery` UE policy delivery over NAS
 - `nas5gs.vps-ursp` Visited network URSP configuration
-- `nas5gs.nas-context-storage` What survives a power cycle
 - `nas5gs.emergency-registration` Emergency registration and the support indications
 - `nas5gs.emergency-fallback` Emergency services fallback
 - `nas5gs.control-plane-ciot` Control plane CIoT optimisation
@@ -504,5 +504,5 @@ Measured against `~/Repos/tuddenham_TE` at commit `76a656a` on 2026-11-30: 308 b
 ## What this says about the crate
 
 * The card side is where the code is. All 12 card interface entries have code, 10 of them outright and 2 with a named gap (T=1 framing exists and the reader will not run it; a supplementary channel opens and the card refuses to read on it). All 48 USIM and eUICC entries have code, 10 of them reading and reporting rather than interpreting. 32 of the 38 toolkit entries have code.
-* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 171 of 359 entries have no home here. The 29 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
+* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 170 of 359 entries have no home here. The 30 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
 * SET UP CALL and SEND SS are the commands deliberately not performed: the crate answers them as a terminal with no call stack and no supplementary service set. SEND SHORT MESSAGE sits between the two: the TPDU builder and +CMGS can send a message, and the proactive command does not.

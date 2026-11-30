@@ -308,6 +308,16 @@ domains:
         TAI at identifier 52 - a type 3 element with no length octet, PLMN packed as the GUTI packs it, three-octet TAC. The
         accept reuses the granted result and carries no GUTI, and a test asserts the terminal''s identity is unchanged afterwards.
         Driven by te net --update [--periodic]. Not encoded: the TAI list and the NITZ time zone an update can also carry.'
+      nas5gs.nas-context-storage: 'src/nas_context.rs models Annex C.1 as the annex is written: every parameter the model
+        carries is attributed to its storage place by the annex''s own words (USIM if present, equipment memory with the SUPI,
+        equipment memory optional), the six USIM-side parameters and the two NSSAIs that can be stored here are the state
+        the model actually holds, and te net --context prints them as key=value lines with the restore verdict. The verdict
+        implements the one rule the annex states: K_AUSF present with no SOR counter and no UE parameter update counter is
+        reported as KausfWithoutCounters rather than deleting the key, because the clause says may and both choices comply.
+        The store is round-tripped in a test and a missing line is refused rather than defaulted. Not implemented: writing
+        the parameters to USIM files (EF_5GS3GPPN and neighbours are never written, so the card path is untested), multiple
+        stored security contexts for multiple registrations, and the SOR-CMCI, URSP, CAG list, MINT and ProSeP/V2X parameters
+        in the annex''s longer lists, which this model does not carry at all.'
     absent:
     - nas5gs.snpn-selection
     - nas5gs.cag-selection
@@ -329,7 +339,6 @@ domains:
     - nas5gs.nssai-inclusion-mode
     - nas5gs.ue-policy-delivery
     - nas5gs.vps-ursp
-    - nas5gs.nas-context-storage
     - nas5gs.emergency-registration
     - nas5gs.emergency-fallback
     - nas5gs.control-plane-ciot
