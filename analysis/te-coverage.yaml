@@ -14,7 +14,7 @@
 # not, the module named beside the entry is where the behaviour lives.
 source:
   repo: /home/alex/Repos/tuddenham_TE
-  commit: 314de90
+  commit: 13f6395
   measured: 2026-12-02
   behaviours: 308
   areas: 24
@@ -346,6 +346,9 @@ domains:
         range is in a timer table this corpus does not hold; invalid-until-switch-off is cleared by the caller''s power cycle;
         and 10 is recorded as not applicable over 3GPP access rather than implemented as a GUTI deletion, since the clause
         scopes it to a 5G-RG on wireline access whose action is to abort.'
+    performed:
+      nas5gs.edrx: src/nas5g.rs encodes IEI 6E into the registration request and decodes the negotiated
+        value from the accept (test a_subscription_that_asks_for_edrx_gets_it_in_the_request_and_the_accept).
     absent:
     - nas5gs.snpn-selection
     - nas5gs.cag-selection
@@ -367,7 +370,6 @@ domains:
     - nas5gs.emergency-registration
     - nas5gs.emergency-fallback
     - nas5gs.control-plane-ciot
-    - nas5gs.edrx
     - nas5gs.psm
     partial:
       nas5gs.sms-over-nas: 'Two of the three halves are on the wire: the terminal asks for SMS over NAS in the 5GS update

@@ -1,15 +1,15 @@
 # What tuddenham_TE can do
 
-Measured against `~/Repos/tuddenham_TE` at commit `314de90` on 2026-12-02: 308 behaviour identifiers across 24 areas, with its own capability model in `src/reference_profile.rs` and `src/profile_audit.rs` as the authority where one exists.
+Measured against `~/Repos/tuddenham_TE` at commit `13f6395` on 2026-12-02: 308 behaviour identifiers across 24 areas, with its own capability model in `src/reference_profile.rs` and `src/profile_audit.rs` as the authority where one exists.
 
 | Verdict | Entries | Share of 359 |
 | --- | --- | --- |
-| performed | 126 | 35% |
+| performed | 127 | 35% |
 | simulated | 32 | 9% |
 | partial | 27 | 8% |
 | decoded | 11 | 3% |
-| absent | 164 | 46% |
-| **do or simulate** | **158** | **44%** |
+| absent | 163 | 45% |
+| **do or simulate** | **159** | **44%** |
 
 `performed` means the emulator executes the equipment side and the bytes are real. `simulated` means it fabricates the counterpart so the card or the host sees the behaviour without a network behind it. The two are added because the question was what it can do or simulate, and they are never added silently: the domain table keeps them apart.
 
@@ -20,7 +20,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `314de90` on 2026-12-02: 308 b
 | card-interface | 10 | 0 | 2 | 0 | 0 | 10 of 12 (83%) |
 | cat-toolkit | 33 | 0 | 3 | 0 | 2 | 33 of 38 (87%) |
 | usim-euicc | 37 | 0 | 1 | 10 | 0 | 37 of 48 (77%) |
-| nas-5gs | 0 | 24 | 5 | 0 | 22 | 24 of 51 (47%) |
+| nas-5gs | 1 | 24 | 5 | 0 | 21 | 25 of 51 (49%) |
 | nas-eps-legacy | 0 | 3 | 0 | 1 | 41 | 3 of 45 (7%) |
 | as-radio | 0 | 2 | 0 | 0 | 42 | 2 of 44 (5%) |
 | services | 19 | 0 | 8 | 0 | 17 | 19 of 44 (43%) |
@@ -165,7 +165,11 @@ Measured against `~/Repos/tuddenham_TE` at commit `314de90` on 2026-12-02: 308 b
 
 ### nas-5gs
 
-24 of 51.
+25 of 51.
+
+**Performed**
+
+- `nas5gs.edrx` Extended idle mode DRX. src/nas5g.rs encodes IEI 6E into the registration request and decodes the negotiated value from the accept (test a_subscription_that_asks_for_edrx_gets_it_in_the_request_and_the_accept).
 
 **Simulated**
 
@@ -224,7 +228,6 @@ Measured against `~/Repos/tuddenham_TE` at commit `314de90` on 2026-12-02: 308 b
 - `nas5gs.emergency-registration` Emergency registration and the support indications
 - `nas5gs.emergency-fallback` Emergency services fallback
 - `nas5gs.control-plane-ciot` Control plane CIoT optimisation
-- `nas5gs.edrx` Extended idle mode DRX
 - `nas5gs.psm` Power saving mode through MICO mode with active time
 
 ### nas-eps-legacy
@@ -507,5 +510,5 @@ Measured against `~/Repos/tuddenham_TE` at commit `314de90` on 2026-12-02: 308 b
 ## What this says about the crate
 
 * The card side is where the code is. All 12 card interface entries have code, 10 of them outright and 2 with a named gap (T=1 framing exists and the reader will not run it; a supplementary channel opens and the card refuses to read on it). All 48 USIM and eUICC entries have code, 10 of them reading and reporting rather than interpreting. 32 of the 38 toolkit entries have code.
-* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 164 of 359 entries have no home here. The 32 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
+* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 163 of 359 entries have no home here. The 32 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
 * SET UP CALL and SEND SS are the commands deliberately not performed: the crate answers them as a terminal with no call stack and no supplementary service set. SEND SHORT MESSAGE sits between the two: the TPDU builder and +CMGS can send a message, and the proactive command does not.
