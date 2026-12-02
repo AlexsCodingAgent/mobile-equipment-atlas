@@ -352,28 +352,43 @@ domains:
         a_subscription_that_asks_for_power_saving_gets_an_active_time_and_a_t3512).
       nas5gs.edrx: src/nas5g.rs encodes IEI 6E into the registration request and decodes the negotiated
         value from the accept (test a_subscription_that_asks_for_edrx_gets_it_in_the_request_and_the_accept).
+      nas5gs.authentication-cause: src/network.rs sends AUTHENTICATION FAILURE with the 5GMM cause and the AUTS
+        when the card reports a synchronisation failure. AuthenticationFailure in src/nas5g.rs carries both,
+        and the test asserts a twenty octet message (one of cause, fourteen of AUTS) that decodes back; it
+        does not assert which cause value came out.
     absent:
     - nas5gs.snpn-selection
     - nas5gs.cag-selection
     - nas5gs.cag-information-list
     - nas5gs.unified-access-control
     - nas5gs.reselection-after-reject
-    - nas5gs.paging-response
-    - nas5gs.cm-idle
-    - nas5gs.suci
-    - nas5gs.authentication-cause
     - nas5gs.initial-nas-security-context
     - nas5gs.nas-integrity
     - nas5gs.nas-ciphering
     - nas5gs.nas-count
     - nas5gs.integrity-failure
     - nas5gs.initial-nas-message
-    - nas5gs.ue-policy-delivery
     - nas5gs.vps-ursp
-    - nas5gs.emergency-registration
     - nas5gs.emergency-fallback
     - nas5gs.control-plane-ciot
     partial:
+      nas5gs.suci: a SUCI is built with the null scheme only (Suci::null_scheme), so the MCC, MNC and MSIN go on
+        the wire in the clear. Concealment needs the ECIES profiles of SGP.22 Annex A, which are absent, so a SUCI
+        that hides the subscriber cannot be formed.
+      nas5gs.ue-policy-delivery: the payload container of §9.11.3.40 is encoded and decoded with UE policy as type
+        5, so a container can be carried and recognised; the policy inside it is not interpreted, and nothing
+        requests one.
+      nas5gs.emergency-registration: the registration type encodes emergency (RegistrationKind::Emergency, 100) and
+        a test asserts the octet; no procedure runs one, because the network model never registers a terminal for
+        emergency services and no emergency PDU session follows.
+      nas5gs.cm-idle: SERVICE REQUEST is encoded with the granted 5G-S-TMSI and the service type, and the network
+        answers with the sessions it still holds (tests a_service_request_names_the_tmsi_the_network_granted and
+        the_service_request_is_answered_with_the_sessions_the_network_still_has). There is no connection
+        management state, because CM-IDLE is an RRC state and this tree has no RRC, so the request is sent from
+        nowhere.
+      nas5gs.paging-response: the terminal can send a service request with service type 'mobile terminated
+        services', which is the NAS answer to paging; nothing receives or decodes a paging message, so nothing
+        triggers it.
       nas5gs.sms-over-nas: 'Two of the three halves are on the wire: the terminal asks for SMS over NAS in the 5GS update
         type (53, bit 1, so the registration request ends 53 01 01), the network answers in bit 4 of the 5GS registration
         result, and the SMS indication (F-) in a configuration update takes it away again. What is missing is the short message:

@@ -4,12 +4,12 @@ Measured against `~/Repos/tuddenham_TE` at commit `44abc67` on 2026-12-02: 308 b
 
 | Verdict | Entries | Share of 359 |
 | --- | --- | --- |
-| performed | 128 | 36% |
+| performed | 129 | 36% |
 | simulated | 32 | 9% |
-| partial | 27 | 8% |
+| partial | 32 | 9% |
 | decoded | 11 | 3% |
-| absent | 162 | 45% |
-| **do or simulate** | **160** | **44%** |
+| absent | 156 | 43% |
+| **do or simulate** | **161** | **45%** |
 
 `performed` means the emulator executes the equipment side and the bytes are real. `simulated` means it fabricates the counterpart so the card or the host sees the behaviour without a network behind it. The two are added because the question was what it can do or simulate, and they are never added silently: the domain table keeps them apart.
 
@@ -20,7 +20,7 @@ Measured against `~/Repos/tuddenham_TE` at commit `44abc67` on 2026-12-02: 308 b
 | card-interface | 10 | 0 | 2 | 0 | 0 | 10 of 12 (83%) |
 | cat-toolkit | 33 | 0 | 3 | 0 | 2 | 33 of 38 (87%) |
 | usim-euicc | 37 | 0 | 1 | 10 | 0 | 37 of 48 (77%) |
-| nas-5gs | 2 | 24 | 5 | 0 | 20 | 26 of 51 (51%) |
+| nas-5gs | 3 | 24 | 10 | 0 | 14 | 27 of 51 (53%) |
 | nas-eps-legacy | 0 | 3 | 0 | 1 | 41 | 3 of 45 (7%) |
 | as-radio | 0 | 2 | 0 | 0 | 42 | 2 of 44 (5%) |
 | services | 19 | 0 | 8 | 0 | 17 | 19 of 44 (43%) |
@@ -165,10 +165,11 @@ Measured against `~/Repos/tuddenham_TE` at commit `44abc67` on 2026-12-02: 308 b
 
 ### nas-5gs
 
-26 of 51.
+27 of 51.
 
 **Performed**
 
+- `nas5gs.authentication-cause` Security causes the equipment itself raises. src/network.rs sends AUTHENTICATION FAILURE with the 5GMM cause and the AUTS when the card reports a synchronisation failure. AuthenticationFailure in src/nas5g.rs carries both, and the test asserts a twenty octet message (one of cause, fourteen of AUTS) that decodes back; it does not assert which cause value came out.
 - `nas5gs.edrx` Extended idle mode DRX. src/nas5g.rs encodes IEI 6E into the registration request and decodes the negotiated value from the accept (test a_subscription_that_asks_for_edrx_gets_it_in_the_request_and_the_accept).
 - `nas5gs.psm` Power saving mode through MICO mode with active time. src/nas5g.rs writes the active time (IEI 6A) in the registration request and reads the awarded T3512 (5E) from the accept, with all eight GPRS timer 3 units (test a_subscription_that_asks_for_power_saving_gets_an_active_time_and_a_t3512).
 
@@ -201,10 +202,15 @@ Measured against `~/Repos/tuddenham_TE` at commit `44abc67` on 2026-12-02: 308 b
 
 **Partial**
 
+- `nas5gs.paging-response` Answering a page. the terminal can send a service request with service type 'mobile terminated services', which is the NAS answer to paging; nothing receives or decodes a paging message, so nothing triggers it.
+- `nas5gs.cm-idle` Connection management states and their triggers. SERVICE REQUEST is encoded with the granted 5G-S-TMSI and the service type, and the network answers with the sessions it still holds (tests a_service_request_names_the_tmsi_the_network_granted and the_service_request_is_answered_with_the_sessions_the_network_still_has). There is no connection management state, because CM-IDLE is an RRC state and this tree has no RRC, so the request is sent from nowhere.
+- `nas5gs.suci` SUCI construction and the protection scheme. a SUCI is built with the null scheme only (Suci::null_scheme), so the MCC, MNC and MSIN go on the wire in the clear. Concealment needs the ECIES profiles of SGP.22 Annex A, which are absent, so a SUCI that hides the subscriber cannot be formed.
 - `nas5gs.nssai-inclusion-mode` NSSAI inclusion mode in the access stratum. The element is encoded in both directions and nothing acts on it, which is the distinction the entry turns on. NSSAI inclusion mode is a type 1 element at half-octet identifier A-, so A0 is mode A and A2 is mode C, with bits 4 and 3 spare and refused when set; it closes the registration accept (7E 00 42 ... 15 02 01 01 A0) and is stored in the NAS context because Annex C.1 lists NSSAI inclusion mode among the parameters an equipment keeps. What is absent is the entry's actual subject, operating in the mode: the corpus holds the coding of 9.11.3.37A and not what modes A to D change on the air, so nothing in the model includes or omits an NSSAI because of the value. A terminal here can receive the instruction and cannot follow it.
 - `nas5gs.pdu-session-modification` PDU session modification. The command now modifies: the Session-AMBR at 2A with six octets of value (unit 6 before each rate) and the authorised QoS rules at 7A as a type 6 element with a two-octet length, both encoded and both decoded, in the table's order after the optional cause at 59. 2E 05 03 C7 2A 06 06 00 C8 06 00 64 re-rates the session to 200/100, the model applies it to the session's own record, and te net --rate shows both. The terminal's own request (C5) is still four octets that ask for nothing: every element in its table is optional and none is encoded. Also absent: the authorised QoS flow descriptions (79), the mapped EPS bearer contexts (75) and the RQ timer value (56).
 - `nas5gs.5gsm-causes` Session management causes and the retry they imply. Half of it is octets and half is behaviour. The causes themselves are all forty values of 9.11.4.2 with their descriptions, carried in the messages that must carry them: the authentication failure, the network's PDU session release command (2E psi pti D3 cause, cause mandatory) and the terminal's release request. What is missing is the decision the entry describes: no retry, wait or do-not-repeat classification is implemented, and the back-off timer value (37) is refused by name because its one octet packs a value and a unit whose encoding is in TS 24.008, which is not in this corpus. A terminal here can read why it was rejected and cannot tell how long to wait.
 - `nas5gs.pdu-session-user-plane` The user plane a session provides. Two of the entry's three claims are on the wire. The session management message is now sent inside a NAS transport with container type N1 SM (7E 00 67 01 00 07 <seven octets of SM message> 12 05), which is what the entry's 'embedded in NAS transport messages' describes, and the session's type and address are the PDU address element's own octets (29 05 01 0A 2D 00 02) rather than a string. The third claim is untouched: no user data is passed, before or after a service request, because nothing in this repository carries a data path.
+- `nas5gs.ue-policy-delivery` UE policy delivery over NAS. the payload container of §9.11.3.40 is encoded and decoded with UE policy as type 5, so a container can be carried and recognised; the policy inside it is not interpreted, and nothing requests one.
+- `nas5gs.emergency-registration` Emergency registration and the support indications. the registration type encodes emergency (RegistrationKind::Emergency, 100) and a test asserts the octet; no procedure runs one, because the network model never registers a terminal for emergency services and no emergency PDU session follows.
 - `nas5gs.sms-over-nas` SMS over NAS. Two of the three halves are on the wire: the terminal asks for SMS over NAS in the 5GS update type (53, bit 1, so the registration request ends 53 01 01), the network answers in bit 4 of the 5GS registration result, and the SMS indication (F-) in a configuration update takes it away again. What is missing is the short message: no SMS-SUBMIT or SMS-DELIVER from 23.040 is encoded, so the payload of a transport is the caller's bytes rather than something this codec built.
 
 **Absent**
@@ -214,19 +220,13 @@ Measured against `~/Repos/tuddenham_TE` at commit `44abc67` on 2026-12-02: 308 b
 - `nas5gs.cag-information-list` Storage and update of the CAG information list
 - `nas5gs.unified-access-control` Unified access control and the access category
 - `nas5gs.reselection-after-reject` Reselection after a tracking area or roaming reject
-- `nas5gs.paging-response` Answering a page
-- `nas5gs.cm-idle` Connection management states and their triggers
-- `nas5gs.suci` SUCI construction and the protection scheme
-- `nas5gs.authentication-cause` Security causes the equipment itself raises
 - `nas5gs.initial-nas-security-context` Initial NAS security context establishment
 - `nas5gs.nas-integrity` NAS integrity protection
 - `nas5gs.nas-ciphering` NAS ciphering
 - `nas5gs.nas-count` NAS counters and replay protection
 - `nas5gs.integrity-failure` Handling a failed integrity check
 - `nas5gs.initial-nas-message` Protection of the initial NAS message
-- `nas5gs.ue-policy-delivery` UE policy delivery over NAS
 - `nas5gs.vps-ursp` Visited network URSP configuration
-- `nas5gs.emergency-registration` Emergency registration and the support indications
 - `nas5gs.emergency-fallback` Emergency services fallback
 - `nas5gs.control-plane-ciot` Control plane CIoT optimisation
 
@@ -510,5 +510,5 @@ Measured against `~/Repos/tuddenham_TE` at commit `44abc67` on 2026-12-02: 308 b
 ## What this says about the crate
 
 * The card side is where the code is. All 12 card interface entries have code, 10 of them outright and 2 with a named gap (T=1 framing exists and the reader will not run it; a supplementary channel opens and the card refuses to read on it). All 48 USIM and eUICC entries have code, 10 of them reading and reporting rather than interpreting. 32 of the 38 toolkit entries have code.
-* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 162 of 359 entries have no home here. The 32 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
+* The gap is the modem, not the card. There is no radio, no NAS wire codec, no IMS and no positioning, so 156 of 359 entries have no home here. The 32 that look like network behaviour are the AT surface reporting state, plus the network model running a procedure over a configured cell.
 * SET UP CALL and SEND SS are the commands deliberately not performed: the crate answers them as a terminal with no call stack and no supplementary service set. SEND SHORT MESSAGE sits between the two: the TPDU builder and +CMGS can send a message, and the proactive command does not.
