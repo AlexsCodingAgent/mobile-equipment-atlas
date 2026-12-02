@@ -14,8 +14,8 @@
 # not, the module named beside the entry is where the behaviour lives.
 source:
   repo: /home/alex/Repos/tuddenham_TE
-  commit: 76a656a
-  measured: 2026-11-30
+  commit: 80826a1
+  measured: 2026-12-02
   behaviours: 308
   areas: 24
   module_map:
@@ -44,6 +44,8 @@ domains:
         is the card's limit rather than the crate's.
   cat-toolkit:
     performed:
+    - cat.idle-mode-text
+    - cat.language-notification
     - cat.terminal-profile
     - cat.polling
     - cat.display-text
@@ -84,8 +86,6 @@ domains:
       cat.get-reader-status: the engine has the handler and a reader-status event, and the CLI wires no second reader to report
         on.
     absent:
-    - cat.idle-mode-text
-    - cat.language-notification
     - cat.launch-browser
     - cat.browser-termination-event
   usim-euicc:
