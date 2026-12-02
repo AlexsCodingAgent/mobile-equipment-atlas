@@ -14,7 +14,7 @@
 # not, the module named beside the entry is where the behaviour lives.
 source:
   repo: /home/alex/Repos/tuddenham_TE
-  commit: 80826a1
+  commit: 314de90
   measured: 2026-12-02
   behaviours: 308
   areas: 24
@@ -406,6 +406,9 @@ domains:
         the ESM procedure.
       naslegacy.initial-apn: the modem answers the initial context request with what it was configured with.
       naslegacy.emm-states: the modem reports a registration state over +CEREG; no attach is performed.
+    decoded:
+      naslegacy.esm-cause: src/nas_eps.rs names every value of table 9.9.4.4.1 and refuses a value the table
+        leaves blank; nothing acts on a rejection yet.
     absent:
     - naslegacy.attach-initial
     - naslegacy.attach-accepted
@@ -433,7 +436,6 @@ domains:
     - naslegacy.pdn-type-selection
     - naslegacy.bearer-resource-modification
     - naslegacy.esm-information-request
-    - naslegacy.esm-cause
     - naslegacy.ims-apn
     - naslegacy.gmm-states
     - naslegacy.gprs-attach
